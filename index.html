@@ -964,12 +964,12 @@
         <p>
           We do adventure everywhere — where we meet nature, adventure starts! Step out of comfort zones, respect every mountain and village, and travel with an open heart.
         </p>
-        <div style="margin-top: 8px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-    <button type="button" id="savePassportBtn" class="btn-sm primary" style="padding: 10px 20px; font-size: 0.92rem;">
-      Save My Adventure Passport
-    </button>
-    <span id="submitStatus" style="font-size: 0.88rem; font-weight: 600;"></span>
-  </div>
+        <div style="margin-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+  <button type="button" id="savePassportBtn" class="btn-sm primary" style="padding: 10px 20px; font-size: 0.92rem;">
+    Save My Adventure Passport
+  </button>
+  <span id="submitStatus" style="font-size: 0.88rem; font-weight: 600;"></span>
+</div>
       </div>
     </div>
 
@@ -980,7 +980,26 @@
       </p>
     </div>
   </footer>
+<div style="position: fixed; top: 18px; right: 18px; z-index: 9999;">
+  <button type="button" id="sharePageBtn" class="btn-sm" style="width: 38px; height: 38px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" title="Share" aria-label="Share">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="18" cy="5" r="3"></circle>
+      <circle cx="6" cy="12" r="3"></circle>
+      <circle cx="18" cy="19" r="3"></circle>
+      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+    </svg>
+  </button>
 
+  <div id="shareMenu" style="display: none; position: absolute; top: 46px; right: 0; background: #ffffff; border: 1px solid #d1d5db; border-radius: 10px; padding: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); min-width: 195px;">
+    <a id="fbShareLink" href="#" target="_blank" rel="noopener noreferrer" style="display: block; padding: 8px 12px; text-decoration: none; color: #111827; border-radius: 6px; font-size: 0.9rem;">
+      Share on Facebook
+    </a>
+    <button type="button" id="copyUrlBtn" style="display: block; width: 100%; text-align: left; background: none; border: none; padding: 8px 12px; color: #111827; border-radius: 6px; font-size: 0.9rem; cursor: pointer;">
+      Copy Link (for Instagram & others)
+    </button>
+  </div>
+</div>
   <script>
     const DESTINATIONS = [
       {
@@ -1433,6 +1452,72 @@
     } finally {
       savePassportBtn.disabled = false;
     }
+  });
+   const sharePageBtn = document.getElementById("sharePageBtn");
+  const shareMenu = document.getElementById("shareMenu");
+  const fbShareLink = document.getElementById("fbShareLink");
+  const copyUrlBtn = document.getElementById("copyUrlBtn");
+
+  const shareUrl = window.location.href;
+  const shareTitle = document.title || "Travelling Nepal";
+  const shareText = "Check out my Nepal travel adventure plan on Travelling Nepal!";
+
+  if (fbShareLink) {
+    fbShareLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+  }
+
+  async function copyPageUrl() {
+    const doneMsg = "Link copied! You can paste it on Instagram or anywhere.";
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch (err) {
+      const tempInput = document.createElement("input");
+      tempInput.value = shareUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+    }
+    if (submitStatus) {
+      submitStatus.style.color = "#14532d";
+      submitStatus.textContent = doneMsg;
+    } else {
+      alert(doneMsg);
+    }
+  }
+
+  if (sharePageBtn) {
+    sharePageBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: shareTitle,
+            text: shareText,
+            url: shareUrl
+          });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+      if (shareMenu) {
+        const isOpen = shareMenu.style.display === "block";
+        shareMenu.style.display = isOpen ? "none" : "block";
+      }
+    });
+  }
+
+  if (copyUrlBtn) {
+    copyUrlBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      await copyPageUrl();
+      if (shareMenu) shareMenu.style.display = "none";
+    });
+  }
+
+  document.addEventListener("click", () => {
+    if (shareMenu) shareMenu.style.display = "none";
   });
 </script>
 </body>
