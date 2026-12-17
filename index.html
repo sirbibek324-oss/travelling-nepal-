@@ -964,6 +964,12 @@
         <p>
           We do adventure everywhere — where we meet nature, adventure starts! Step out of comfort zones, respect every mountain and village, and travel with an open heart.
         </p>
+        <div style="margin-top: 8px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+    <button type="button" id="savePassportBtn" class="btn-sm primary" style="padding: 10px 20px; font-size: 0.92rem;">
+      Save My Adventure Passport
+    </button>
+    <span id="submitStatus" style="font-size: 0.88rem; font-weight: 600;"></span>
+  </div>
       </div>
     </div>
 
@@ -1372,8 +1378,62 @@
     renderDestinations();
     renderSummary();
     </script>
-  <script>
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzMgLjbZsi0D0Lldp4R1LiGMOv_c0CrqXtoaptxIIEKkHfbaNnMS0z7iIIetv1C7lypig/exec"
-  </script>
+ <script>
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3s5d-cIkBLVhImd9ku4GjLDQ8sVdUjg9lrDZHTzU1UZjnzWlD-cndiiIH-1gPKpX2gw/exec";
+
+  const savePassportBtn = document.getElementById("savePassportBtn");
+  const submitStatus = document.getElementById("submitStatus");
+
+  savePassportBtn.addEventListener("click", async () => {
+    const country = getActiveCountry();
+
+    const travelList = Array.from(state.whyTravel);
+    if (customWhyTravel.value.trim()) travelList.push(customWhyTravel.value.trim());
+
+    const nepalList = Array.from(state.whyNepal);
+    if (customWhyNepal.value.trim()) nepalList.push(customWhyNepal.value.trim());
+
+    const placesList = Array.from(state.places);
+    const note = customPlacesNote.value.trim();
+
+    if (!country && travelList.length === 0 && nepalList.length === 0 && placesList.length === 0 && !note) {
+      submitStatus.style.color = "#b91c1c";
+      submitStatus.textContent = "Please fill in at least one option before saving.";
+      return;
+    }
+
+    const payload = {
+      country: country || "Not specified",
+      whyTravel: travelList.join(", "),
+      whyNepal: nepalList.join(", "),
+      places: placesList.join(", "),
+      note: note
+    };
+
+    savePassportBtn.disabled = true;
+    savePassportBtn.textContent = "Saving...";
+    submitStatus.style.color = "#1e3a8a";
+    submitStatus.textContent = "Sending your details...";
+
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      submitStatus.style.color = "#14532d";
+      submitStatus.textContent = "Saved! Your Adventure Passport has been recorded.";
+      savePassportBtn.textContent = "Saved ✓";
+    } catch (error) {
+      submitStatus.style.color = "#b91c1c";
+      submitStatus.textContent = "Could not save. Please try again.";
+      savePassportBtn.textContent = "Save My Adventure Passport";
+    } finally {
+      savePassportBtn.disabled = false;
+    }
+  });
+</script>
 </body>
 </html>
