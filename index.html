@@ -3,17 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EasyNepal Adventures</title>
+  <title>Travelling Nepal — Where We Meet Nature, Adventure Starts!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070d19;
-      --surface: #0f172a;
-      --card: #131f36;
-      --border: rgba(148, 163, 184, 0.18);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #f59e0b;
-      --accent-2: #38bdf8;
+      --crimson: #b91c1c;
+      --crimson-dark: #7f1d1d;
+      --saffron: #d97706;
+      --gold: #f59e0b;
+      --royal-blue: #1e3a8a;
+      --pine: #14532d;
+      --cream: #fffaf2;
+      --paper: #fffdf9;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --border: #e7dfd3;
+      --shadow: 0 14px 34px rgba(28, 25, 23, 0.09);
     }
 
     * {
@@ -27,524 +34,1343 @@
     }
 
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #13223f 0%, var(--bg) 55%);
-      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    /* Navbar */
-    .navbar {
+    h1, h2, h3, .brand-font {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* ==================== OPENING MOUNTAIN + NEPAL FLAG SPLASH ==================== */
+    #intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(180deg, #0b192c 0%, #16324f 48%, #2b4c6f 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s ease;
+      overflow: hidden;
+    }
+
+    #intro-splash.hidden {
+      opacity: 0;
+      transform: translateY(-28px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .sun-glow {
+      position: absolute;
+      top: 14%;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.95) 0%, rgba(245, 158, 11, 0.35) 55%, transparent 75%);
+      animation: pulseSun 3.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseSun {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    .flag-stage {
+      position: relative;
+      z-index: 3;
+      margin-bottom: 18px;
+      animation: floatFlag 2.6s ease-in-out infinite;
+    }
+
+    @keyframes floatFlag {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+
+    .nepal-flag-svg {
+      width: 118px;
+      height: 142px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+      transform-origin: left center;
+      animation: waveFlag 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes waveFlag {
+      0% { transform: skewY(-2deg) scaleX(0.98); }
+      100% { transform: skewY(3deg) scaleX(1.02); }
+    }
+
+    .splash-title {
+      position: relative;
+      z-index: 3;
+      font-size: clamp(1.9rem, 5vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .splash-crazy {
+      position: relative;
+      z-index: 3;
+      max-width: 720px;
+      font-size: clamp(1rem, 2.4vw, 1.3rem);
+      color: #fde68a;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .splash-btn {
+      position: relative;
+      z-index: 3;
+      background: linear-gradient(135deg, var(--crimson), #ef4444);
+      color: #fff;
+      border: 2px solid #fbbf24;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .splash-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      background: linear-gradient(135deg, #dc2626, var(--crimson-dark));
+    }
+
+    .mountains-layer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 44%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .peak-back {
+      animation: risePeak 1.2s ease-out forwards;
+    }
+
+    .peak-front {
+      animation: risePeak 1.5s ease-out forwards;
+    }
+
+    @keyframes risePeak {
+      from { transform: translateY(65px); opacity: 0.2; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ==================== DHAKA / NEPALI TRADITIONAL PATTERN BAR ==================== */
+    .dhaka-strip {
+      height: 12px;
+      width: 100%;
+      background-color: var(--crimson-dark);
+      background-image:
+        linear-gradient(135deg, var(--gold) 25%, transparent 25%),
+        linear-gradient(225deg, var(--gold) 25%, transparent 25%),
+        linear-gradient(45deg, #fff 25%, transparent 25%),
+        linear-gradient(315deg, #fff 25%, var(--crimson-dark) 25%);
+      background-position: 12px 0, 12px 0, 0 0, 0 0;
+      background-size: 16px 16px;
+      background-repeat: repeat;
+    }
+
+    /* ==================== NAVBAR ==================== */
+    header.navbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(12px);
-      background: rgba(7, 13, 25, 0.82);
+      z-index: 100;
+      background: rgba(255, 253, 249, 0.95);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.4px;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .brand span {
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 18px;
     }
 
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    /* Attractive Hero Section */
-    .hero {
-      min-height: 78vh;
+    .brand-box {
       display: flex;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 64px 20px;
-      background:
-        linear-gradient(180deg, rgba(7, 13, 25, 0.65) 0%, rgba(7, 13, 25, 0.92) 100%),
-        url("https://www.insidehimalayas.com/wp-content/uploads/2016/04/nepal-everest-1.jpg") center / cover no-repeat;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
     }
 
-    .hero-content {
-      max-width: 820px;
-      background: rgba(15, 23, 42, 0.68);
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--crimson), var(--royal-blue));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-family: 'Cinzel', serif;
+      border: 2px solid var(--gold);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav.nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    nav.nav-links a:hover {
+      color: var(--crimson);
+    }
+
+    .replay-btn {
+      background: var(--cream);
       border: 1px solid var(--border);
-      backdrop-filter: blur(8px);
-      padding: 40px 28px;
-      border-radius: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 6px 14px;
-      border-radius: 999px;
+      padding: 7px 13px;
+      border-radius: 8px;
       font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      cursor: pointer;
+      color: var(--royal-blue);
+    }
+
+    .replay-btn:hover {
+      background: #fef3c7;
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      position: relative;
+      min-height: 76vh;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background:
+        linear-gradient(110deg, rgba(15, 23, 42, 0.84) 0%, rgba(127, 29, 29, 0.62) 55%, rgba(15, 23, 42, 0.45) 100%),
+        url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      padding: 64px 20px;
+    }
+
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid #fbbf24;
+      color: #fde68a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
       margin-bottom: 16px;
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+      font-size: clamp(2.1rem, 5vw, 3.8rem);
       line-height: 1.15;
+      max-width: 860px;
       margin-bottom: 16px;
     }
 
-    .hero p {
-      color: var(--muted);
-      font-size: 1.08rem;
-      max-width: 650px;
-      margin: 0 auto 26px;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 12px;
+    .hero-crazy {
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      color: #fef08a;
       font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      max-width: 780px;
+      margin-bottom: 14px;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
+    .hero p.desc {
+      max-width: 700px;
+      color: #f5f5f4;
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #090d16;
+      background: linear-gradient(135deg, var(--crimson), #dc2626);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 24px rgba(185, 28, 28, 0.35);
     }
 
     .btn-secondary {
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent-2);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 64px 20px;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
-      margin-bottom: 8px;
-    }
-
-    .section-header p {
-      color: var(--muted);
-    }
-
-    /* Welcome Section with User Photos */
-    .welcome-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .photo-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: 340px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-caption {
-      padding: 16px 18px;
-    }
-
-    .photo-caption h3 {
-      font-size: 1.05rem;
-      margin-bottom: 4px;
-    }
-
-    .photo-caption p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .welcome-message-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .welcome-message-box h3 {
-      font-size: 1.45rem;
-      color: #fbbf24;
-      margin-bottom: 12px;
-    }
-
-    .welcome-message-box p {
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    /* Search & 7000m+ Peaks Grid */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .search-input {
-      width: 100%;
-      max-width: 360px;
-      padding: 11px 14px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 24px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    .peaks-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .peak-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .peak-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(245, 158, 11, 0.5);
-    }
-
-    .peak-card img {
-      width: 100%;
-      height: 165px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .peak-body {
-      padding: 14px 16px;
-    }
-
-    .height-pill {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent-2);
       font-weight: 700;
-      font-size: 0.85rem;
-      padding: 3px 10px;
-      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    /* ==================== SECTIONS ==================== */
+    section.page-section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 68px 20px;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 42px;
+    }
+
+    .section-kicker {
+      color: var(--crimson);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
       margin-bottom: 8px;
     }
 
-    .peak-body h3 {
-      font-size: 1.05rem;
-      margin-bottom: 4px;
-    }
-
-    .peak-body p {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* Direct Gmail Contact Section */
-    .contact-box {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(56, 189, 248, 0.1));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 36px 24px;
-      text-align: center;
-    }
-
-    .contact-box h2 {
-      font-size: 1.8rem;
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
       margin-bottom: 10px;
     }
 
-    .contact-box p {
+    .section-head p {
       color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 22px;
     }
 
-    footer {
+    /* ==================== TRAVELER PROFILE & QUESTIONNAIRE ==================== */
+    .questionnaire-card {
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .q-block {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .q-block h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--crimson-dark);
+    }
+
+    .q-block p.hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #d6cbb9;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      outline: 2px solid var(--saffron);
+      border-color: var(--saffron);
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip-btn {
+      border: 1px solid #d6cbb9;
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+
+    .profile-summary-box {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 14px;
+      background: linear-gradient(120deg, #fef3c7 0%, #fff7ed 60%, #fee2e2 100%);
+      border: 1px solid #f59e0b;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .summary-badge {
+      background: var(--royal-blue);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* ==================== DESTINATIONS & PLANNING ==================== */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid #d6cbb9;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--pine);
+      color: #fff;
+      border-color: var(--pine);
+    }
+
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .dest-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease;
+    }
+
+    .dest-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .dest-img-wrap {
+      position: relative;
+      height: 215px;
+      overflow: hidden;
+      background: #e7e5e4;
+    }
+
+    .dest-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dest-region-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(28, 25, 23, 0.82);
+      color: #fde68a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .dest-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .dest-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .dest-body h3 {
+      font-size: 1.2rem;
+    }
+
+    .dest-days {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--crimson);
+      white-space: nowrap;
+    }
+
+    .dest-info {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .dest-meta {
+      font-size: 0.84rem;
+      background: var(--cream);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--saffron);
+    }
+
+    .plan-box {
+      display: none;
+      background: #fffbeb;
+      border: 1px dashed var(--saffron);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .plan-box.open {
+      display: block;
+    }
+
+    .plan-box ul {
+      margin-left: 18px;
+      margin-top: 6px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .btn-sm.primary {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+
+    .btn-sm.selected {
+      background: var(--pine);
+      color: #fff;
+      border-color: var(--pine);
+    }
+
+    /* ==================== CRAZY MANIFESTO BANNER ==================== */
+    .crazy-banner {
+      background: linear-gradient(125deg, var(--crimson-dark) 0%, var(--crimson) 52%, var(--saffron) 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 36px 26px;
       text-align: center;
-      padding: 24px 16px;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+      margin-top: 24px;
     }
 
-    footer a {
-      color: #fbbf24;
+    .crazy-banner h3 {
+      font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+      margin-bottom: 12px;
+    }
+
+    .crazy-banner p {
+      max-width: 820px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: #fef9c3;
+    }
+
+    /* ==================== NEPALI TRADITIONAL FOOTER ==================== */
+    footer.nepali-footer {
+      margin-top: 48px;
+      background: #1a110e;
+      color: #fffaf2;
+      position: relative;
+      border-top: 6px solid var(--gold);
+    }
+
+    .arch-decor {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 52px 20px 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .trad-card {
+      background: rgba(255, 250, 242, 0.06);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 18px;
+      padding: 24px;
+      position: relative;
+    }
+
+    .trad-card::before {
+      content: "❖";
+      position: absolute;
+      top: -13px;
+      left: 20px;
+      background: var(--crimson);
+      color: #fde68a;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      border: 1px solid var(--gold);
+    }
+
+    .trad-card h3 {
+      color: #fde68a;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .email-highlight {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid var(--gold);
+      color: #fef08a;
+      font-weight: 700;
       text-decoration: none;
+      word-break: break-all;
+    }
+
+    .thanks-box {
+      text-align: center;
+      padding: 24px 20px 36px;
+      border-top: 1px solid rgba(245, 158, 11, 0.25);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .thanks-box h2 {
+      color: #fde68a;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      margin-bottom: 8px;
+    }
+
+    .thanks-box p {
+      color: #e7e5e4;
+      font-size: 0.98rem;
+    }
+
+    @media (max-width: 640px) {
+      .questionnaire-card {
+        padding: 18px;
+      }
     }
   </style>
 </head>
 <body>
-  <nav class="navbar">
-    <div class="nav-inner">
-     <a href="#top" class="brand"><img src="logo.png" alt="EasyNepal Adventures Logo" width="36"> EasyNepal <span>Adventures</span></a>
-      <div class="nav-links">
-        <a href="#welcome">Welcome</a>
-        <a href="#peaks-7000">7000m+ Peaks</a>
-        <a href="#contact">Contact Gmail</a>
-      </div>
-    </div>
-  </nav>
 
-  <header id="top" class="hero">
-    <div class="hero-content">
-      <span class="badge">NEPAL HIMALAYAS • 7,000m+ SUMMITS</span>
-      <h1>Explore Nepal’s Mighty 7,000m+ Himalayan Peaks</h1>
-      <p>
-        Namaste! Discover Nepal’s highest mountains above 7,000 meters—from world-famous 8,000-meter giants to iconic high-altitude Himalayan peaks.
-      </p>
-      <div class="btn-group">
-        <a href="#peaks-7000" class="btn btn-primary">View 7000m+ Himal List</a>
-        <a href="mailto:gautambibek922@gmail.com?subject=Nepal%20Himalayan%20Travel%20Inquiry" class="btn btn-secondary">
-          Direct Gmail Contact
-        </a>
-      </div>
+  <!-- ==================== OPENING MOUNTAIN + NEPAL FLAG SPLASH ==================== -->
+  <div id="intro-splash" role="dialog" aria-label="Welcome to Travelling Nepal">
+    <div class="sun-glow"></div>
+
+    <div class="flag-stage" title="Flag of Nepal">
+      <!-- Authentic Double-Pennant Silhouette of Nepal's Flag -->
+      <svg class="nepal-flag-svg" viewBox="0 0 120 146" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="10,6 106,56 44,56 110,126 10,126" fill="#DC143C" stroke="#003893" stroke-width="6" stroke-linejoin="round"/>
+        <line x1="10" y1="6" x2="10" y2="142" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="36" cy="40" r="8" fill="#ffffff"/>
+        <circle cx="36" cy="37" r="7" fill="#DC143C"/>
+        <polygon points="38,96 42,103 50,102 45,108 50,114 42,113 38,120 34,113 26,114 31,108 26,102 34,103" fill="#ffffff"/>
+      </svg>
+    </div>
+
+    <h1 class="splash-title">TRAVELLING NEPAL</h1>
+    <p class="splash-crazy">
+      "We do adventure everywhere — where we meet nature, adventure starts! Pack your wild spirit, leave excuses behind, and let the Himalayas wake up your soul!"
+    </p>
+    <button class="splash-btn" id="enterSiteBtn">Enter the Adventure</button>
+
+    <svg class="mountains-layer" viewBox="0 0 1440 360" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="peak-back" points="0,360 220,115 430,245 690,65 960,235 1210,95 1440,220 1440,360" fill="#335c81"/>
+      <polygon class="peak-back" points="690,65 625,132 665,124 690,145 718,122 755,134" fill="#f8fafc"/>
+      <polygon class="peak-back" points="1210,95 1150,152 1190,145 1210,165 1235,144 1270,154" fill="#f8fafc"/>
+      <polygon class="peak-front" points="0,360 150,200 340,310 560,140 830,305 1090,155 1310,275 1440,185 1440,360" fill="#0f172a"/>
+      <polygon class="peak-front" points="560,140 500,202 542,193 560,214 584,192 622,204" fill="#e2e8f0"/>
+    </svg>
+  </div>
+
+  <!-- ==================== TOP NEPALI TRADITIONAL BORDER & NAV ==================== -->
+  <div class="dhaka-strip"></div>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand-box">
+        <div class="brand-badge">TN</div>
+        <div>
+          <div class="brand-name">TRAVELLING NEPAL</div>
+          <div class="brand-sub">Where We Meet Nature, Adventure Starts</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#traveler-profile">Your Vibe & Country</a>
+        <a href="#destinations">All Destinations & Plans</a>
+        <a href="#contact-footer">Contact</a>
+        <button class="replay-btn" id="replayIntroBtn" type="button">Replay Flag & Peaks</button>
+      </nav>
     </div>
   </header>
 
-  <section id="welcome" class="container">
-    <div class="section-header">
-      <h2>Namaste &amp; Welcome From Nepal</h2>
-      <p>Personal welcome from our Himalayan travel journey</p>
-    </div>
-
-    <div class="welcome-grid">
-      <div class="photo-card">
-        <!-- Convert IMG_0186.HEIC to IMG_0186.HEIC and upload to your GitHub repo -->
-        <img src="IMG_0186.HEIC" alt="Bibek welcoming visitors beside mountain lake wearing Dhaka topi and Nepal flag shawl" />
-        <div class="photo-caption">
-          <h3>Warm Himalayan Welcome</h3>
-          <p>Beside a serene mountain lake in Nepal.</p>
-        </div>
-      </div>
-
-      <div class="photo-card">
-        <!-- Convert IMG_7412.HEIC to welcome-group.jpg and upload to your GitHub repo -->
-        <img src="IMG_7446.HEIC" alt="Travel group under colorful prayer flags in a traditional mountain town in Nepal" />
-        <div class="photo-caption">
-          <h3>Trail &amp; Culture Memories</h3>
-          <p>Under prayer flags on a high-altitude trail in Nepal.</p>
-        </div>
-      </div>
-
-      <div class="welcome-message-box">
-        <h3>Namaste! Swagat Cha</h3>
-        <p>
-          Hamro team tapai lai Nepal ko sundar himal, pahad, ra sanskriti ma hardik swagat gardacha.
-        </p>
-        <p>
-          Tapai le yaha Nepal ka 7,000 meter bhanda mathi ka pramukh himal haru ko naam, unchai, ra photo herna saknu huncha.
-        </p>
-        <div>
-          <a href="mailto:gautambibek922@gmail.com?subject=Hello%20from%20Himalayan%20Trails%20Website" class="btn btn-primary">
-            Email Bibek Directly
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="peaks-7000" class="container">
-    <div class="section-header">
-      <h2>Nepal Mountains Above 7,000 Meters</h2>
-      <p>Names, heights in meters, and Himalayan photos</p>
-    </div>
-
-    <div class="toolbar">
-      <input
-        type="text"
-        id="peakSearch"
-        class="search-input"
-        placeholder="Search Himal name or height (e.g. Everest, 8848, Dhaulagiri)..."
-      />
-      <span id="peakCount" style="color: var(--muted); font-size: 0.92rem;"></span>
-    </div>
-
-    <div id="peaksGrid" class="peaks-grid"></div>
-  </section>
-
-  <section id="contact" class="container">
-    <div class="contact-box">
-      <h2>Contact Direct via Gmail</h2>
-      <p>
-        Have a question about trekking, mountain peaks, or collaboration? Click below to open your email app directly to <strong>gautambibek922@gmail.com</strong>.
+  <!-- ==================== HERO ==================== -->
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <div class="pill-tag">HIMALAYAS • JUNGLE • HERITAGE • ADRENALINE</div>
+      <h1>From Cloud-Piercing Peaks to Sacred Courtyards — Nepal Calls You Wild.</h1>
+      <p class="hero-crazy">
+        We do adventure everywhere — where we meet nature, adventure starts! Don't just scroll the world; breathe thin mountain air, chase misty trails, and collect stories that refuse to stay quiet.
       </p>
-      <a
-        href="mailto:gautambibek922@gmail.com?subject=Inquiry%20from%20Website&body=Namaste%20Bibek%2C%0A%0AI%20visited%20your%20Nepal%20Himalayas%20website%20and%20wanted%20to%20connect."
-        class="btn btn-primary"
-      >
-        Send Email to gautambibek922@gmail.com
-      </a>
+      <p class="desc">
+        Tell us which country you're coming from, why travel makes your heart race, why Nepal caught your eye, and every spot in Nepal you want to conquer — complete with destination guides, city photos, and trip plans.
+      </p>
+      <div class="hero-actions">
+        <a href="#traveler-profile" class="btn-primary">Build Your Nepal Story</a>
+        <a href="#destinations" class="btn-secondary">Explore All Places & Plans</a>
+      </div>
     </div>
   </section>
 
-  <footer>
-    Contact: <a href="mailto:gautambibek922@gmail.com">gautambibek922@gmail.com</a> • Himalayan Trails Nepal
+  <!-- ==================== TRAVELER QUESTIONS (COUNTRY, WHY TRAVEL, WHY NEPAL, WHICH PLACES) ==================== -->
+  <section id="traveler-profile" class="page-section">
+    <div class="section-head">
+      <div class="section-kicker">Interactive Traveler Check-In</div>
+      <h2>Tell Us Who You Are & What You Crave</h2>
+      <p>Pick your country, why you love traveling, why you chose Nepal, and which places in Nepal you want to explore.</p>
+    </div>
+
+    <div class="questionnaire-card">
+      <div class="q-grid">
+        <!-- Question 1: Which country are you from? -->
+        <div class="q-block">
+          <h3>1. Which country are you from?</h3>
+          <p class="hint">Select your home country or type any country.</p>
+          <select id="countrySelect">
+            <option value="">-- Select your country --</option>
+            <option value="Nepal">Nepal</option>
+            <option value="India">India</option>
+            <option value="United States">United States</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="Australia">Australia</option>
+            <option value="Germany">Germany</option>
+            <option value="France">France</option>
+            <option value="Japan">Japan</option>
+            <option value="South Korea">South Korea</option>
+            <option value="Canada">Canada</option>
+            <option value="China">China</option>
+            <option value="Thailand">Thailand</option>
+            <option value="Other">Other</option>
+          </select>
+          <input type="text" id="customCountryInput" placeholder="Or type your country name..." style="margin-top: 10px;" />
+        </div>
+
+        <!-- Question 2: Why do you love to travel? -->
+        <div class="q-block">
+          <h3>2. Why do you love to travel?</h3>
+          <p class="hint">Tap what drives you or write your own reason.</p>
+          <div class="chips-wrap" id="whyTravelChips">
+            <button type="button" class="chip-btn" data-value="Chasing wild nature">Chasing wild nature</button>
+            <button type="button" class="chip-btn" data-value="Escaping routine & stress">Escaping routine & stress</button>
+            <button type="button" class="chip-btn" data-value="Meeting new cultures & food">Meeting new cultures & food</button>
+            <button type="button" class="chip-btn" data-value="Adrenaline & new limits">Adrenaline & new limits</button>
+            <button type="button" class="chip-btn" data-value="Finding inner peace">Finding inner peace</button>
+          </div>
+          <input type="text" id="customWhyTravel" placeholder="Your own reason for loving travel..." style="margin-top: 10px;" />
+        </div>
+
+        <!-- Question 3: Why did you choose Nepal? -->
+        <div class="q-block">
+          <h3>3. Why did you choose Nepal?</h3>
+          <p class="hint">What makes Nepal impossible to skip?</p>
+          <div class="chips-wrap" id="whyNepalChips">
+            <button type="button" class="chip-btn" data-value="Everest & giant Himalayas">Everest & giant Himalayas</button>
+            <button type="button" class="chip-btn" data-value="Ancient temples & living heritage">Ancient temples & living heritage</button>
+            <button type="button" class="chip-btn" data-value="Warm hospitality & Namaste spirit">Warm hospitality & Namaste spirit</button>
+            <button type="button" class="chip-btn" data-value="Epic treks, rafting & paragliding">Epic treks, rafting & paragliding</button>
+            <button type="button" class="chip-btn" data-value="Wildlife & serene lakes">Wildlife & serene lakes</button>
+          </div>
+          <input type="text" id="customWhyNepal" placeholder="Why Nepal for you? (e.g., bucket list, roots, adventure...)" style="margin-top: 10px;" />
+        </div>
+
+        <!-- Question 4: Which places in Nepal do you want to visit? -->
+        <div class="q-block">
+          <h3>4. Which places in Nepal do you want to visit?</h3>
+          <p class="hint">Select destinations here or click "Add to My Trip" on any card below.</p>
+          <div class="chips-wrap" id="placesSelectChips"></div>
+          <textarea id="customPlacesNote" rows="2" placeholder="Any extra dream spot or travel note..." style="margin-top: 10px;"></textarea>
+        </div>
+      </div>
+
+      <!-- Live Summary -->
+      <div class="profile-summary-box" id="profileSummary">
+        <div class="summary-top">
+          <strong>Your Live Adventure Passport</strong>
+          <span class="summary-badge" id="selectedCountBadge">0 places selected</span>
+        </div>
+        <p id="summaryText">
+          Choose your country, travel spark, why Nepal, and dream destinations above to see your personalized adventure summary right here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ALL TOURIST DESTINATIONS, PHOTOS, INFO & PLANNING ==================== -->
+  <section id="destinations" class="page-section" style="padding-top: 10px;">
+    <div class="section-head">
+      <div class="section-kicker">Complete Nepal Travel Directory</div>
+      <h2>All Major Tourist Destinations, Info & Trip Plans</h2>
+      <p>Filter by region or category, read essential details, view photos, and toggle a ready-to-use day plan for every destination.</p>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="filter-btn active" data-filter="all">All Places (12)</button>
+      <button type="button" class="filter-btn" data-filter="heritage">Cities & Heritage</button>
+      <button type="button" class="filter-btn" data-filter="himalayas">Mountains & Treks</button>
+      <button type="button" class="filter-btn" data-filter="nature">Lakes & Wildlife</button>
+    </div>
+
+    <div class="destinations-grid" id="destinationsGrid"></div>
+
+    <div class="crazy-banner">
+      <h3>WE DO ADVENTURE EVERYWHERE — WHERE WE MEET NATURE, ADVENTURE STARTS!</h3>
+      <p>
+        Whether you're standing beside a roaring glacier river, watching sunrise paint snow-capped ridges gold, or tasting steaming momos after a muddy mountain trail — nature doesn't whisper in Nepal, it roars with joy. Go bold, stay curious, and let every trail rewrite your story!
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== NEPALI TRADITIONAL FOOTER ==================== -->
+  <footer id="contact-footer" class="nepali-footer">
+    <div class="dhaka-strip"></div>
+    <div class="arch-decor">
+      <div class="trad-card">
+        <h3>Nepali Heritage & Hospitality</h3>
+        <p>
+          Inspired by Newari woodcarving, Dhaka weaving, prayer flags fluttering in high passes, and the timeless Nepali greeting <strong>"Namaste"</strong> — welcoming every traveler like honored family.
+        </p>
+      </div>
+
+      <div class="trad-card">
+        <h3>Connect & Plan Together</h3>
+        <p>
+          Have questions about routes, seasons, or custom Nepal trips? Reach out directly to our contact desk:
+        </p>
+        <a href="mailto:gautambibel92@gmail.com" class="email-highlight">
+          ✉️ gautambibel92@gmail.com
+        </a>
+      </div>
+
+      <div class="trad-card">
+        <h3>Wild Spirit Manifesto</h3>
+        <p>
+          We do adventure everywhere — where we meet nature, adventure starts! Step out of comfort zones, respect every mountain and village, and travel with an open heart.
+        </p>
+      </div>
+    </div>
+
+    <div class="thanks-box">
+      <h2>Thanks for Choosing Travelling Nepal!</h2>
+      <p>
+        Thank you for trusting us with your curiosity, your footsteps, and your adventure dreams. Safe trails, clear skies, and unforgettable memories await across Nepal!
+      </p>
+    </div>
   </footer>
 
   <script>
-    const fallbackHimalPhoto =
-      "https://www.insidehimalayas.com/wp-content/uploads/2016/04/nepal-everest-1.jpg";
-
-    const peaks7000Plus = [
-      { name: "Mount Everest (Sagarmatha)", height: "8,848.86 m", region: "Khumbu / Mahalangur", img: "https://www.insidehimalayas.com/wp-content/uploads/2016/04/nepal-everest-1.jpg" },
-      { name: "Kanchenjunga", height: "8,586 m", region: "Eastern Nepal / Kanchenjunga", img: fallbackHimalPhoto },
-      { name: "Lhotse", height: "8,516 m", region: "Khumbu / Mahalangur", img: fallbackHimalPhoto },
-      { name: "Yalung Kang", height: "8,505 m", region: "Kanchenjunga Massif", img: fallbackHimalPhoto },
-      { name: "Makalu", height: "8,485 m", region: "Makalu Barun / Mahalangur", img: fallbackHimalPhoto },
-      { name: "Cho Oyu", height: "8,188 m", region: "Khumbu / Mahalangur", img: fallbackHimalPhoto },
-      { name: "Dhaulagiri I", height: "8,167 m", region: "Dhaulagiri Himal", img: fallbackHimalPhoto },
-      { name: "Manaslu", height: "8,163 m", region: "Gorkha / Mansiri Himal", img: fallbackHimalPhoto },
-      { name: "Annapurna I", height: "8,091 m", region: "Annapurna Himal", img: "https://www.muchbetteradventures.com/magazine/content/images/2025/10/Annapurna-Circuit-6-1600x1067--1-.jpeg" },
-      { name: "Annapurna I Middle Peak", height: "8,051 m", region: "Annapurna Himal", img: fallbackHimalPhoto },
-      { name: "Gyachung Kang", height: "7,952 m", region: "Khumbu / Mahalangur", img: fallbackHimalPhoto },
-      { name: "Annapurna II", height: "7,937 m", region: "Annapurna Himal", img: fallbackHimalPhoto },
-      { name: "Tenzing Peak", height: "7,916 m", region: "Mahalangur Himal", img: fallbackHimalPhoto },
-      { name: "Himalchuli", height: "7,893 m", region: "Mansiri Himal", img: fallbackHimalPhoto },
-      { name: "Ngadi Chuli", height: "7,871 m", region: "Mansiri Himal", img: fallbackHimalPhoto },
-      { name: "Nuptse", height: "7,861 m", region: "Everest / Khumbu", img: fallbackHimalPhoto },
-      { name: "Dhaulagiri II", height: "7,751 m", region: "Dhaulagiri Himal", img: fallbackHimalPhoto },
-      { name: "Jannu (Kumbhakarna)", height: "7,711 m", region: "Kanchenjunga Himal", img: fallbackHimalPhoto },
-      { name: "Dhaulagiri IV", height: "7,661 m", region: "Dhaulagiri Himal", img: fallbackHimalPhoto },
-      { name: "Varaha Shikhar", height: "7,647 m", region: "Annapurna Himal", img: fallbackHimalPhoto },
-      { name: "Dhaulagiri V", height: "7,618 m", region: "Dhaulagiri Himal", img: fallbackHimalPhoto },
-      { name: "Annapurna III", height: "7,555 m", region: "Annapurna Himal", img: fallbackHimalPhoto },
-      { name: "Jongsong Peak", height: "7,462 m", region: "Janak Himal", img: fallbackHimalPhoto },
-      { name: "Gangapurna", height: "7,455 m", region: "Annapurna Himal", img: fallbackHimalPhoto },
-      { name: "Yangra (Ganesh I)", height: "7,422 m", region: "Ganesh Himal", img: fallbackHimalPhoto },
-      { name: "Kabru", height: "7,412 m", region: "Singalila / Kanchenjunga", img: fallbackHimalPhoto },
-      { name: "Churen Himal", height: "7,385 m", region: "Dhaulagiri Himal", img: fallbackHimalPhoto },
-      { name: "Kirat Chuli", height: "7,365 m", region: "Kanchenjunga Himal", img: fallbackHimalPhoto },
-      { name: "Nangpai Gosum", height: "7,350 m", region: "Khumbu / Mahalangur", img: fallbackHimalPhoto },
-      { name: "Gimmigela Chuli", height: "7,350 m", region: "Kanchenjunga Himal", img: fallbackHimalPhoto },
-      { name: "Chamlang", height: "7,321 m", region: "Barun / Mahalangur", img: fallbackHimalPhoto },
-      { name: "Dhaulagiri VI", height: "7,268 m", region: "Dhaulagiri Himal", img: fallbackHimalPhoto },
-      { name: "Putha Hiunchuli", height: "7,246 m", region: "Dhaulagiri Himal", img: fallbackHimalPhoto },
-      { name: "Langtang Lirung", height: "7,227 m", region: "Langtang Himal", img: fallbackHimalPhoto },
-      { name: "Annapurna Dakshin", height: "7,219 m", region: "Annapurna Himal", img: fallbackHimalPhoto },
-      { name: "Langtang Ri", height: "7,205 m", region: "Langtang Himal", img: fallbackHimalPhoto },
-      { name: "Gurja Himal", height: "7,193 m", region: "Dhaulagiri Himal", img: fallbackHimalPhoto },
-      { name: "Chamar", height: "7,187 m", region: "Sringi Himal", img: fallbackHimalPhoto },
-      { name: "Nepal Peak", height: "7,177 m", region: "Kanchenjunga Himal", img: fallbackHimalPhoto },
-      { name: "Pumori", height: "7,161 m", region: "Khumbu / Mahalangur", img: fallbackHimalPhoto },
-      { name: "Nemjung", height: "7,140 m", region: "Mansiri / Himalchuli", img: fallbackHimalPhoto },
-      { name: "Gaurishankar", height: "7,134 m", region: "Rolwaling Himal", img: fallbackHimalPhoto },
-      { name: "Tilicho Peak", height: "7,134 m", region: "Annapurna Himal", img: fallbackHimalPhoto },
-      { name: "Api", height: "7,132 m", region: "Gurans Himal (Far-West)", img: fallbackHimalPhoto },
-      { name: "Baruntse", height: "7,129 m", region: "Barun / Mahalangur", img: fallbackHimalPhoto },
-      { name: "Ganesh II", height: "7,118 m", region: "Ganesh Himal", img: fallbackHimalPhoto },
-      { name: "Pabil (Ganesh III)", height: "7,104 m", region: "Ganesh Himal", img: fallbackHimalPhoto },
-      { name: "Thulagi Chuli", height: "7,059 m", region: "Mansiri Himal", img: fallbackHimalPhoto },
-      { name: "Ratna Chuli", height: "7,035 m", region: "Peri Himal", img: fallbackHimalPhoto }
+    const DESTINATIONS = [
+      {
+        id: "kathmandu",
+        name: "Kathmandu Valley",
+        region: "heritage",
+        regionLabel: "Heritage & Capital",
+        duration: "2–4 Days",
+        bestSeason: "Sep–Nov & Feb–May",
+        highlights: "Swayambhunath (Monkey Temple), Boudhanath Stupa, Pashupatinath, Durbar Square & Thamel.",
+        info: "Nepal's bustling cultural heart where centuries-old shrines, courtyard markets, and vibrant street life blend nonstop.",
+        photo: "https://images.unsplash.com/photo-1558799401-1dc7bc981f14?auto=format&fit=crop&w=1000&q=80",
+        plan: [
+          "Day 1: Morning Swayambhunath sunrise & stupa views; afternoon Kathmandu Durbar Square & old bazaars.",
+          "Day 2: Dawn at Pashupatinath, kora walk around Boudhanath Stupa, and evening rooftop dining.",
+          "Day 3: Day trip to Kopan Monastery or Dakshinkali / Pharping hills."
+        ]
+      },
+      {
+        id: "pokhara",
+        name: "Pokhara",
+        region: "nature",
+        regionLabel: "Lakes & Adventure",
+        duration: "3–5 Days",
+        bestSeason: "Sep–Nov & Mar–May",
+        highlights: "Phewa Lake, Sarangkot sunrise, paragliding, Davis Falls, World Peace Pagoda & Annapurna views.",
+        info: "Relaxed lakeside adventure capital offering dramatic mountain reflections on calm water and thrilling sky/water sports.",
+        photo: "https://images.unsplash.com/photo-1582650625119-3a31f8fa2699?auto=format&fit=crop&w=1000&q=80",
+        plan: [
+          "Day 1: Boat ride on Phewa Lake, Tal Barahi Temple, and lakeside sunset walk.",
+          "Day 2: Early Sarangkot sunrise & paragliding; afternoon World Peace Pagoda hike.",
+          "Day 3: Begnas Lake escape, Davis Falls, or zip-lining & cafe hopping."
+        ]
+      },
+      {
+        id: "everest",
+        name: "Everest & Khumbu Region",
+        region: "himalayas",
+        regionLabel: "High Himalayas",
+        duration: "10–14 Days",
+        bestSeason: "Mar–May & Oct–Nov",
+        highlights: "Lukla flight, Namche Bazaar, Tengboche Monastery, Kala Patthar & Everest Base Camp.",
+        info: "Legendary Sherpa homeland beneath the tallest peaks on Earth, famous for high-altitude trails and dramatic glaciers.",
+        photo: "https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=1000&q=80",
+        plan: [
+          "Days 1–3: Fly to Lukla, trek through Phakding to Namche Bazaar with acclimatization hike.",
+          "Days 4–7: Ascend via Tengboche & Dingboche to Gorakshep; hike to Everest Base Camp & Kala Patthar.",
+          "Days 8–10+: Descend through Sherpa villages back to Lukla and fly out."
+        ]
+      },
+      {
+        id: "annapurna",
+        name: "Annapurna Region",
+        region: "himalayas",
+        regionLabel: "Mountain Trails",
+        duration: "6–12 Days",
+        bestSeason: "Mar–May & Oct–Dec",
+        highlights: "Poon Hill sunrise, Mardi Himal ridge, Annapurna Base Camp (ABC) & rhododendron forests.",
+        info: "Diverse trekking paradise shifting rapidly from terraced hills and lush forests to towering alpine amphitheaters.",
+        photo: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
+        plan: [
+          "Days 1–2: Drive from Pokhara to trailhead (Nayapul/Kande/Siding) and begin climbing forest trails.",
+          "Days 3–5: Reach panoramic viewpoint (Poon Hill, High Camp, or Deurali) for sunrise over Annapurna & Machhapuchhre.",
+          "Days 6–7: Trek down through mountain villages and return to Pokhara for rest."
+        ]
+      },
+      {
+        id: "chitwan",
+        name: "Chitwan National Park",
+        region: "nature",
+        regionLabel: "Terai Jungle",
+        duration: "2–3 Days",
+        bestSeason: "Oct–Mar",
+        highlights: "One-horned rhinoceros, Bengal tiger tracking, canoeing on Rapti River & Tharu cultural dance.",
+        info: "UNESCO-listed subtropical jungle in southern Nepal packed with wildlife safaris, river birdlife, and warm Tharu culture.",
+        photo: "https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1000&q=80",
+        plan: [
+          "Day 1: Arrive in Sauraha/Meghauli, take a peaceful Rapti River canoe ride, and watch Tharu stick dance at dusk.",
+          "Day 2: Full-day jeep safari or guided nature walk looking for rhinos, deer, crocodiles, and exotic birds.",
+          "Day 3: Early morning birdwatching walk before heading onward."
+        ]
+      },
+      {
+        id: "lumbini",
+        name: "Lumbini",
+        region: "heritage",
+        regionLabel: "Sacred Birthplace",
+        duration: "1–2 Days",
+        bestSeason: "Oct–Mar",
+        highlights: "Maya Devi Temple, Ashoka Pillar, Sacred Garden & international monastic zone.",
+        info: "The sacred birthplace of Siddhartha Gautama (Lord Buddha), offering calm gardens, meditation spots, and global architecture.",
+        photo: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1000&q=80",
+        plan: [
+          "Day 1 (Morning): Visit Maya Devi Temple, Sacred Pond, and Ashoka Pillar in quiet morning light.",
+          "Day 1 (Afternoon): Cycle or walk through the Monastic Zone exploring East and West monasteries.",
+          "Day 2: Morning meditation session and visit to nearby Kapilvastu (Tilaurakot)."
+        ]
+      },
+      {
+        id: "bhaktapur",
+        name: "Bhaktapur",
+        region: "heritage",
+        regionLabel: "Medieval City",
+        duration: "1–2 Days",
+        bestSeason: "Year-round (Best Oct–Apr)",
+        highlights: "Nyatapola Temple, 55-Window Palace, Pottery Square & famous Juju Dhau (king curd).",
+        info: "Preserved medieval Newar city famed for brick lanes, master woodcarvers, terracotta pottery, and rich culinary traditions.",
+        photo: "https://images.unsplash.com/photo-1575367439058-6096a9cf5f42?auto=format&fit=crop&w=1000&q=80",
+        plan: [
+          "Morning: Stroll Bhaktapur Durbar Square and Taumadhi Square to admire towering pagoda roofs.",
+          "Afternoon: Watch artisans spin clay in Pottery Square and taste authentic Juju Dhau.",
+          "Evening: Sunset over traditional courtyards or short drive up to Nagarkot."
+        ]
+      },
+      {
+        id: "patan",
+        name: "Patan (Lalitpur)",
+        region: "heritage",
+        regionLabel: "City of Fine Arts",
+        duration: "1 Day",
+        bestSeason: "Year-round",
+        highlights: "Patan Durbar Square, Patan Museum, Golden Temple (Hiranya Varna Mahavihar) & bronze craft alleys.",
+        info: "Renowned across Nepal for metalworking, Buddhist courtyards, hidden bahals, and museum-grade Newari architecture.",
+        photo: "https://images.unsplash.com/photo-1590050782157-666b50292746?auto=format&fit=crop&w=1000&q=80",
+        plan: [
+          "Morning: Explore Patan Durbar Square and the Patan Museum inside the historic royal palace.",
+          "Afternoon: Visit the Golden Temple and wander side alleys to see bronze and singing-bowl workshops."
+        ]
+      },
+      {
+        id: "mustang",
+        name: "Mustang (Lower & Upper)",
+        region: "himalayas",
+        regionLabel: "Trans-Himalayan Desert",
+        duration: "5–10 Days",
+        bestSeason: "May–Oct (Rain shadow)",
+        highlights: "Muktinath Temple, Kagbeni, wind-carved canyons, ancient cave monasteries & Lo Manthang.",
+        info: "Dramatic high-altitude Tibetan-influenced landscape behind the Himalayas with arid cliffs, walled towns, and raw adventure.",
+        photo: "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1000&q=80",
+        plan: [
+          "Days 1–2: Journey through Kaligandaki valley/gorge toward Jomsom, Kagbeni, and Muktinath.",
+          "Days 3–6: Continue north into Upper Mustang's dramatic cliffs and walled villages (for longer permits).",
+          "Final Days: Return south with stops at local monasteries and mountain viewpoints."
+        ]
+      },
+      {
+        id: "nagarkot",
+        name: "Nagarkot",
+        region: "himalayas",
+        regionLabel: "Sunrise Ridge",
+        duration: "1–2 Days",
+        bestSeason: "Oct–Apr",
+        highlights: "Himalayan sunrise ridge, terraced hills, lookout tower & Changunarayan hike.",
+        info: "Easy hillside escape near Kathmandu known for sweeping dawn views stretching toward Everest and eastern peaks on clear days.",
+        photo: "https://images.unsplash.com/photo-1519904981063-b0cf448d479e?auto=format&fit=crop&w=1000&q=80",
+        plan: [
+          "Day 1: Afternoon drive from Kathmandu/Bhaktapur to Nagarkot and sunset stroll along the ridge.",
+          "Day 2: Early sunrise watch over the Himalayas, breakfast, and optional hike down to Changunarayan Temple."
+        ]
+      },
+      {
+        id: "rara",
+        name: "Rara Lake",
+        region: "nature",
+        regionLabel: "Remote Alpine Gem",
+        duration: "5–8 Days",
+        bestSeason: "Apr–May & Sep–Nov",
+        highlights: "Nepal's largest lake, deep blue alpine waters, pine & spruce forests & Murma Top.",
+        info: "Untamed far-western gem offering quiet wilderness, mirror-like blue water, and true off-the-grid exploration.",
+        photo: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80",
+        plan: [
+          "Days 1–2: Fly/drive toward Jumla/Talcha and hike into Rara National Park beside the lake.",
+          "Days 3–4: Walk the lakeshore loop, hike up to Murma Top for panoramic lake + peak views.",
+          "Days 5+: Return journey through western hills with extra buffer days for mountain weather."
+        ]
+      },
+      {
+        id: "bardia",
+        name: "Bardia National Park",
+        region: "nature",
+        regionLabel: "Wild Western Jungle",
+        duration: "3–4 Days",
+        bestSeason: "Oct–Apr",
+        highlights: "Quiet wilderness, wild elephants, Bengal tigers, Karnali River & low-crowd safaris.",
+        info: "Sprawling, less-crowded jungle sanctuary in western Nepal ideal for travelers seeking raw nature and unhurried wildlife tracking.",
+        photo: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1000&q=80",
+        plan: [
+          "Day 1: Arrive near Bardia, settle into eco-lodge, and enjoy a sunset walk near the forest edge.",
+          "Day 2: Morning walking/jeep safari deep into sal forests and grasslands; afternoon river/village relaxation.",
+          "Day 3: Second early safari for wildlife sightings before departure."
+        ]
+      }
     ];
 
-    const peaksGrid = document.getElementById("peaksGrid");
-    const peakSearch = document.getElementById("peakSearch");
-    const peakCount = document.getElementById("peakCount");
+    const state = {
+      country: "",
+      whyTravel: new Set(),
+      whyNepal: new Set(),
+      places: new Set(),
+      activeFilter: "all"
+    };
 
-    function renderPeaks(filterText = "") {
-      const q = filterText.trim().toLowerCase();
-      const filtered = peaks7000Plus.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.height.toLowerCase().includes(q) ||
-          p.region.toLowerCase().includes(q)
-      );
+    const splashEl = document.getElementById("intro-splash");
+    document.getElementById("enterSiteBtn").addEventListener("click", () => {
+      splashEl.classList.add("hidden");
+    });
+    document.getElementById("replayIntroBtn").addEventListener("click", () => {
+      splashEl.classList.remove("hidden");
+    });
 
-      peakCount.textContent = `Showing ${filtered.length} of ${peaks7000Plus.length} peaks (7,000m+)`;
+    const countrySelect = document.getElementById("countrySelect");
+    const customCountryInput = document.getElementById("customCountryInput");
+    const customWhyTravel = document.getElementById("customWhyTravel");
+    const customWhyNepal = document.getElementById("customWhyNepal");
+    const customPlacesNote = document.getElementById("customPlacesNote");
 
-      peaksGrid.innerHTML = filtered
-        .map(
-          (peak) => `
-          <article class="peak-card">
-            <img src="${peak.img}" alt="${peak.name} (${peak.height})" onerror="this.src='${fallbackHimalPhoto}'" />
-            <div class="peak-body">
-              <span class="height-pill">${peak.height}</span>
-              <h3>${peak.name}</h3>
-              <p>${peak.region}</p>
-            </div>
-          </article>
-        `
-        )
-        .join("");
+    function getActiveCountry() {
+      const customVal = customCountryInput.value.trim();
+      if (customVal) return customVal;
+      if (countrySelect.value && countrySelect.value !== "Other") return countrySelect.value;
+      return "";
     }
 
-    peakSearch.addEventListener("input", (e) => renderPeaks(e.target.value));
-    renderPeaks();
+    countrySelect.addEventListener("change", () => {
+      state.country = getActiveCountry();
+      renderSummary();
+    });
+    customCountryInput.addEventListener("input", () => {
+      state.country = getActiveCountry();
+      renderSummary();
+    });
+    customWhyTravel.addEventListener("input", renderSummary);
+    customWhyNepal.addEventListener("input", renderSummary);
+    customPlacesNote.addEventListener("input", renderSummary);
+
+    function setupChipGroup(containerId, targetSet) {
+      const container = document.getElementById(containerId);
+      container.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.value;
+          if (targetSet.has(val)) {
+            targetSet.delete(val);
+            btn.classList.remove("active");
+          } else {
+            targetSet.add(val);
+            btn.classList.add("active");
+          }
+          renderSummary();
+        });
+      });
+    }
+
+    setupChipGroup("whyTravelChips", state.whyTravel);
+    setupChipGroup("whyNepalChips", state.whyNepal);
+
+    const placesChipsContainer = document.getElementById("placesSelectChips");
+    DESTINATIONS.forEach((dest) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip-btn";
+      btn.dataset.placeName = dest.name;
+      btn.textContent = dest.name;
+      btn.addEventListener("click", () => togglePlace(dest.name));
+      placesChipsContainer.appendChild(btn);
+    });
+
+    function togglePlace(placeName) {
+      if (state.places.has(placeName)) {
+        state.places.delete(placeName);
+      } else {
+        state.places.add(placeName);
+      }
+      syncPlaceUI();
+      renderSummary();
+    }
+
+    function syncPlaceUI() {
+      placesChipsContainer.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.classList.toggle("active", state.places.has(btn.dataset.placeName));
+      });
+      document.querySelectorAll(".add-trip-btn").forEach((btn) => {
+        const name = btn.dataset.placeName;
+        const isSelected = state.places.has(name);
+        btn.classList.toggle("selected", isSelected);
+        btn.textContent = isSelected ? "Added to My Trip ✓" : "+ Add to My Trip";
+      });
+    }
+
+    function renderSummary() {
+      const country = getActiveCountry();
+      const travelList = Array.from(state.whyTravel);
+      if (customWhyTravel.value.trim()) travelList.push(customWhyTravel.value.trim());
+
+      const nepalList = Array.from(state.whyNepal);
+      if (customWhyNepal.value.trim()) nepalList.push(customWhyNepal.value.trim());
+
+      const placesList = Array.from(state.places);
+      const note = customPlacesNote.value.trim();
+
+      document.getElementById("selectedCountBadge").textContent =
+        `${placesList.length} ${placesList.length === 1 ? "place" : "places"} selected`;
+
+      if (!country && travelList.length === 0 && nepalList.length === 0 && placesList.length === 0 && !note) {
+        document.getElementById("summaryText").textContent =
+          "Choose your country, travel spark, why Nepal, and dream destinations above to see your personalized adventure summary right here.";
+        return;
+      }
+
+      const parts = [];
+      parts.push(country ? `You are joining us from <strong>${escapeHtml(country)}</strong>.` : "Explorer on the move!");
+      if (travelList.length) {
+        parts.push(`You love traveling for <strong>${escapeHtml(travelList.join(", "))}</strong>.`);
+      }
+      if (nepalList.length) {
+        parts.push(`You chose Nepal for <strong>${escapeHtml(nepalList.join(", "))}</strong>.`);
+      }
+      if (placesList.length) {
+        parts.push(`Dream Nepal stops: <strong>${escapeHtml(placesList.join(", "))}</strong>.`);
+      }
+      if (note) {
+        parts.push(`Personal note: <em>"${escapeHtml(note)}"</em>.`);
+      }
+
+      document.getElementById("summaryText").innerHTML = parts.join(" ");
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    const gridEl = document.getElementById("destinationsGrid");
+
+    function renderDestinations() {
+      gridEl.innerHTML = "";
+      const filtered = DESTINATIONS.filter(
+        (d) => state.activeFilter === "all" || d.region === state.activeFilter
+      );
+
+      filtered.forEach((dest) => {
+        const isSelected = state.places.has(dest.name);
+        const card = document.createElement("article");
+        card.className = "dest-card";
+        card.innerHTML = `
+          <div class="dest-img-wrap">
+            <img src="${dest.photo}" alt="${escapeHtml(dest.name)} in Nepal" loading="lazy" />
+            <span class="dest-region-tag">${escapeHtml(dest.regionLabel)}</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-title-row">
+              <h3>${escapeHtml(dest.name)}</h3>
+              <span class="dest-days">${escapeHtml(dest.duration)}</span>
+            </div>
+            <p class="dest-info">${escapeHtml(dest.info)}</p>
+            <div class="dest-meta">
+              <strong>Best Season:</strong> ${escapeHtml(dest.bestSeason)}<br/>
+              <strong>Highlights:</strong> ${escapeHtml(dest.highlights)}
+            </div>
+            <div class="plan-box" id="plan-${dest.id}">
+              <strong>Sample Trip Plan (${escapeHtml(dest.duration)}):</strong>
+              <ul>
+                ${dest.plan.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-sm primary" onclick="togglePlan('${dest.id}', this)">View Trip Plan</button>
+              <button type="button" class="btn-sm add-trip-btn ${isSelected ? "selected" : ""}" data-place-name="${escapeHtml(dest.name)}" onclick="togglePlace('${escapeHtml(dest.name)}')">
+                ${isSelected ? "Added to My Trip ✓" : "+ Add to My Trip"}
+              </button>
+            </div>
+          </div>
+        `;
+        gridEl.appendChild(card);
+      });
+    }
+
+    window.togglePlan = function (id, btnEl) {
+      const box = document.getElementById(`plan-${id}`);
+      const isOpen = box.classList.toggle("open");
+      btnEl.textContent = isOpen ? "Hide Trip Plan" : "View Trip Plan";
+    };
+
+    document.getElementById("filterBar").querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filterBar .filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.activeFilter = btn.dataset.filter;
+        renderDestinations();
+      });
+    });
+
+    renderDestinations();
+    renderSummary();
   </script>
 </body>
 </html>
