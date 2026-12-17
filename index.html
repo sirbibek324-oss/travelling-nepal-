@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Himalayan Trails Nepal | Mountain Travel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
+
+    header {
+      position: relative;
+      height: 75vh;
+      min-height: 460px;
+      background: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.75)),
+        url("https://www.insidehimalayas.com/wp-content/uploads/2016/04/nepal-everest-1.jpg") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero-box { max-width: 720px; }
+    .hero-box h1 { font-size: 2.5rem; margin-bottom: 12px; color: #ffffff; }
+    .hero-box p { font-size: 1.1rem; color: #e2e8f0; margin-bottom: 20px; }
+
+    .btn {
+      display: inline-block;
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: bold;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: #fbbf24; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 50px 20px; }
+    .section-title { font-size: 1.8rem; margin-bottom: 18px; color: #fbbf24; }
+
+    .welcome-card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+    }
+
+    .welcome-card img {
+      width: 240px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 3px solid #f59e0b;
+      background: #0f172a;
+    }
+
+    .welcome-text { flex: 1; min-width: 250px; }
+    .namaste-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .peaks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .peak-card {
+      background: #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+
+    .peak-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .peak-card .info { padding: 16px; }
+    .peak-card h3 { margin-bottom: 6px; color: #ffffff; }
+    .peak-card p { font-size: 0.95rem; color: #cbd5e1; }
+
+    .visitor-box {
+      background: #1e293b;
+      padding: 26px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+    }
+
+    label { display: block; margin-top: 14px; margin-bottom: 6px; font-weight: bold; color: #e2e8f0; }
+    select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .note-output {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #0f172a;
+      border-left: 4px solid #f59e0b;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #94a3b8;
+      border-top: 1px solid #1e293b;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hero-box">
+      <h1>Explore the Real Himalayas of Nepal</h1>
+      <p>Authentic mountain journeys, local guides, and unforgettable high-altitude adventures across Nepal.</p>
+      <a href="#welcome" class="btn">Namaste &amp; Start Journey</a>
+    </div>
+  </header>
+
+  <section id="welcome" class="container">
+    <h2 class="section-title">Warm Welcome From Nepal</h2>
+    <div class="welcome-card">
+      <!-- Replace namaste.jpg with your own photo file name -->
+      <img src="namaste.jpg" alt="Namaste welcome photo from our team in Nepal" />
+      <div class="welcome-text">
+        <span class="namaste-badge">NAMASTE!</span>
+        <h3>Welcome to Our Travel Family</h3>
+        <p>
+          Namaste! Hamro team tapai lai Nepal ko sundar pahad ra himal haru ma swagat gardacha.
+          Yahaa tapai le afno photo (<code>namaste.jpg</code>) rakhera visitors lai personal namaste garna saknu huncha.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <h2 class="section-title">Real Mountains of Nepal</h2>
+    <div class="peaks-grid">
+      <div class="peak-card">
+        <img src="https://www.insidehimalayas.com/wp-content/uploads/2016/04/nepal-everest-1.jpg" alt="Everest region Himalayas in Nepal" />
+        <div class="info">
+          <h3>Everest Region (Khumbu)</h3>
+          <p>High-altitude ridges, Sherpa hospitality, and dramatic Himalayan horizons.</p>
+        </div>
+      </div>
+      <div class="peak-card">
+        <img src="https://www.muchbetteradventures.com/magazine/content/images/2025/10/Annapurna-Circuit-6-1600x1067--1-.jpeg" alt="Annapurna mountain range trek in Nepal" />
+        <div class="info">
+          <h3>Annapurna Region</h3>
+          <p>Deep valleys, prayer flags, alpine trails, and sweeping snow-capped peaks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="travel-story" class="container">
+    <h2 class="section-title">Where Are You From &amp; Why Do You Love Travel?</h2>
+    <div class="visitor-box">
+      <form id="travelerForm">
+        <label for="countrySelect">Tapai kun country bata ho? (Select your country)</label>
+        <select id="countrySelect" required>
+          <option value="">-- Choose your country --</option>
+          <option value="Nepal">Nepal</option>
+          <option value="India">India</option>
+          <option value="United States">United States</option>
+          <option value="United Kingdom">United Kingdom</option>
+          <option value="Australia">Australia</option>
+          <option value="Germany">Germany</option>
+          <option value="France">France</option>
+          <option value="Japan">Japan</option>
+          <option value="Canada">Canada</option>
+          <option value="Other Country">Other Country</option>
+        </select>
+
+        <label for="whyTravel">Timilai travel kina man parcha? (Why do you love travel?)</label>
+        <textarea id="whyTravel" placeholder="Write why you love traveling, exploring mountains, or meeting new cultures..." required></textarea>
+
+        <button type="submit" class="btn" style="margin-top: 16px;">Share My Travel Note</button>
+      </form>
+
+      <div id="noteOutput" class="note-output"></div>
+    </div>
+  </section>
+
+  <footer>
+    Built with love for Himalayan travel &bull; Edit <code>index.html</code> anytime to customize.
+  </footer>
+
+  <script>
+    const form = document.getElementById("travelerForm");
+    const countrySelect = document.getElementById("countrySelect");
+    const whyTravel = document.getElementById("whyTravel");
+    const noteOutput = document.getElementById("noteOutput");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const country = countrySelect.value;
+      const reason = whyTravel.value.trim();
+      if (!country || !reason) return;
+
+      noteOutput.style.display = "block";
+      noteOutput.innerHTML =
+        "<strong>Namaste traveler from " + country + "!</strong><br/>" +
+        "<p style='margin-top:8px; color:#e2e8f0;'>\" " + reason + " \"</p>";
+    });
+  </script>
+</body>
+</html>
