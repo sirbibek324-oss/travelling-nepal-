@@ -1520,5 +1520,447 @@
     if (shareMenu) shareMenu.style.display = "none";
   });
 </script>
+  <!-- ==================== TRAVELLING BOOKS (HIMALAYAN DIARY) ==================== -->
+<style>
+  /* Welcome सकिएपछि मात्र देखिने सानो बुक */
+  .tbook-dock {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 900;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.25s ease;
+  }
+  .tbook-dock.tbook-visible {
+    display: flex;
+  }
+  .tbook-dock:hover {
+    transform: translateY(-6px) scale(1.04);
+  }
+  .tbook-mini {
+    width: 78px;
+    height: 102px;
+    border-radius: 4px 10px 10px 4px;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #f59e0b;
+    border-left: 7px solid #7f1d1d;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.45), inset 0 0 12px rgba(0, 0, 0, 0.35);
+    background: linear-gradient(160deg, #0f172a, #1e3a8a);
+  }
+  .tbook-mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.94);
+  }
+  .tbook-flag-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(127, 29, 29, 0.9);
+    color: #fef08a;
+    border: 1px solid #f59e0b;
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-size: 8px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .tbook-mini-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.85), transparent 58%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 5px;
+    color: #fef08a;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-align: center;
+  }
+  .tbook-label {
+    background: rgba(28, 25, 23, 0.9);
+    color: #fde68a;
+    border: 1px solid #f59e0b;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+  }
+
+  /* हिमालको सेतो कुहिरो / बरफ (Cloud & Ice) एनिमेसन */
+  #tbook-ice-mist {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.88) 40%, transparent 72%),
+      radial-gradient(circle at 80% 70%, rgba(240, 249, 255, 0.96) 0%, rgba(186, 230, 253, 0.82) 45%, transparent 75%),
+      linear-gradient(180deg, rgba(248, 250, 252, 0.95), rgba(224, 242, 254, 0.95));
+    backdrop-filter: blur(8px);
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #tbook-ice-mist.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .mist-cloud {
+    position: absolute;
+    width: 140%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.55) 45%, transparent 70%);
+    animation: driftMist 1.2s ease-out forwards;
+  }
+  .mist-text {
+    position: relative;
+    z-index: 2;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.2rem, 3vw, 1.9rem);
+    color: #0c4a6e;
+    text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.08em;
+    font-weight: 800;
+  }
+  @keyframes driftMist {
+    0% { transform: scale(0.85) translateX(-10%); opacity: 0.2; }
+    50% { transform: scale(1.1) translateX(4%); opacity: 1; }
+    100% { transform: scale(1.25) translateX(12%); opacity: 0.3; }
+  }
+
+  /* किताब खुलेको बेलाको मोडल */
+  #tbook-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #tbook-modal.open {
+    display: flex;
+  }
+  .tbook-shell {
+    width: 100%;
+    max-width: 820px;
+    max-height: 90vh;
+    background: #fffdf7;
+    border: 3px solid #d97706;
+    border-radius: 16px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: openBookScale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes openBookScale {
+    from { opacity: 0; transform: scale(0.88) rotateX(12deg); }
+    to { opacity: 1; transform: scale(1) rotateX(0deg); }
+  }
+  .tbook-header {
+    background: linear-gradient(120deg, #7f1d1d, #b91c1c, #1e3a8a);
+    color: #fff;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 3px solid #f59e0b;
+  }
+  .tbook-header h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.08rem;
+    color: #fef08a;
+    margin: 0;
+  }
+  .tbook-close {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tbook-page {
+    padding: 22px;
+    overflow-y: auto;
+    flex: 1;
+    background-image: linear-gradient(to right, rgba(120, 53, 15, 0.06) 0%, transparent 4%, transparent 96%, rgba(120, 53, 15, 0.06) 100%);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .tbook-page.flipping {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  .tbook-page-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #b91c1c;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .tbook-page-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.3rem, 3vw, 1.85rem);
+    color: #1c1917;
+    margin-bottom: 10px;
+  }
+  .tbook-page-story {
+    color: #44403c;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    white-space: pre-line;
+  }
+  .tbook-media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .tbook-media-grid img,
+  .tbook-media-grid video,
+  .tbook-media-grid iframe {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #e7dfd3;
+    background: #0f172a;
+  }
+  .tbook-footer {
+    padding: 12px 18px;
+    background: #fff7ed;
+    border-top: 1px solid #fed7aa;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .tbook-nav-btn {
+    background: #b91c1c;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tbook-nav-btn:disabled {
+    background: #d6d3d1;
+    color: #78716c;
+    cursor: not-allowed;
+  }
+  .tbook-counter {
+    font-weight: 800;
+    color: #7f1d1d;
+    font-size: 0.9rem;
+  }
+</style>
+
+<!-- सानो बुक (Welcome पछि मात्र देखिन्छ) -->
+<div class="tbook-dock" id="tbookOpenBtn" title="Open Travelling Books">
+  <div class="tbook-mini">
+    <span class="tbook-flag-badge">🇳🇵 PEAK</span>
+    <!-- GitHub मा IMG_0186.jpg (वा IMG_0186.HEIC) राख्नुहोस् -->
+    <img id="tbookCoverImg" src="IMG_0186.jpg" alt="Travelling Books Cover" />
+    <div class="tbook-mini-overlay">HIMALAYAN<br/>DIARY</div>
+  </div>
+  <span class="tbook-label">Travelling Books</span>
+</div>
+
+<!-- हिमालको सेतो कुहिरो / बरफ एनिमेसन -->
+<div id="tbook-ice-mist" aria-hidden="true">
+  <div class="mist-cloud"></div>
+  <div class="mist-text">Entering the Himalayas...</div>
+</div>
+
+<!-- किताब खुल्ने मोडल -->
+<div id="tbook-modal" role="dialog" aria-modal="true" aria-label="Travelling Books">
+  <div class="tbook-shell">
+    <div class="tbook-header">
+      <h3>Himalayan Diary — Travelling Books</h3>
+      <button type="button" class="tbook-close" id="tbookCloseBtn">Close ✕</button>
+    </div>
+    <div class="tbook-page" id="tbookPageContent"></div>
+    <div class="tbook-footer">
+      <button type="button" class="tbook-nav-btn" id="tbookPrevBtn">← Prev Page</button>
+      <span class="tbook-counter" id="tbookPageCounter">Page 1 of 1</span>
+      <button type="button" class="tbook-nav-btn" id="tbookNextBtn">Next Page →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 1) किताबको कभर फोटो (तपाईंले पठाउनुभएको फोटो)
+  const BOOK_COVER_PHOTO = "IMG_0186.jpg";
+
+  // 2) भित्री पेजहरू: जति चाहिन्छ त्यति पेज थप्नुहोस् (Title, Story, Photo, Video)
+  const TRAVEL_BOOK_PAGES = [
+    {
+      location: "Page 1 • Upper Mustang",
+      title: "Mustang — Land of Wind & Cliffs",
+      story: "Mustang ko sukka pahad, nilo aakash ra chiso hawa le arko nai duniya ma pugeko jasto feel hunchha. Yaha ko hariek mod ma afnai katha chha.",
+      media: [
+        { type: "image", src: "IMG_0186.jpg", alt: "Mustang Lake & Mountains" }
+        // भिडियो राख्न: { type: "video", src: "mustang.mp4" }
+      ]
+    },
+    {
+      location: "Page 2 • Next Destination",
+      title: "Add Your Next Travel Title Here",
+      story: "Yaha afu ghumeko arko thau ko story, photos ra videos thapnus.",
+      media: [
+        { type: "image", src: "https://images.unsplash.com/photo-1582650625119-3a31f8fa2699?auto=format&fit=crop&w=900&q=80", alt: "Nepal Nature" }
+      ]
+    }
+  ];
+
+  (function () {
+    const dockEl = document.getElementById("tbookOpenBtn");
+    const coverImg = document.getElementById("tbookCoverImg");
+    const closeBtn = document.getElementById("tbookCloseBtn");
+    const mistEl = document.getElementById("tbook-ice-mist");
+    const modalEl = document.getElementById("tbook-modal");
+    const pageEl = document.getElementById("tbookPageContent");
+    const prevBtn = document.getElementById("tbookPrevBtn");
+    const nextBtn = document.getElementById("tbookNextBtn");
+    const counterEl = document.getElementById("tbookPageCounter");
+
+    if (coverImg && BOOK_COVER_PHOTO) {
+      coverImg.src = BOOK_COVER_PHOTO;
+      // यदि .jpg नभेटिए .HEIC fallback
+      coverImg.onerror = function () {
+        if (!this.dataset.heicTried) {
+          this.dataset.heicTried = "1";
+          this.src = "IMG_0186.HEIC";
+        }
+      };
+    }
+
+    // Welcome splash सकिएपछि मात्र किताब देखाउने
+    function showBookAfterWelcome() {
+      dockEl.classList.add("tbook-visible");
+    }
+
+    const splashSelectors = [
+      "#welcome-splash", ".welcome-splash", "#splash", ".splash-screen",
+      "[data-welcome-splash]", ".welcome-overlay"
+    ];
+    const splashEl = document.querySelector(splashSelectors.join(","));
+
+    if (!splashEl) {
+      // यदि पेजमा splash छैन भने केही बेरपछि देखाउने
+      setTimeout(showBookAfterWelcome, 1200);
+    } else {
+      const observer = new MutationObserver(() => {
+        const style = window.getComputedStyle(splashEl);
+        const isHidden =
+          style.display === "none" ||
+          style.visibility === "hidden" ||
+          parseFloat(style.opacity) === 0 ||
+          splashEl.classList.contains("hidden") ||
+          splashEl.classList.contains("done");
+        if (isHidden) {
+          showBookAfterWelcome();
+          observer.disconnect();
+        }
+      });
+      observer.observe(splashEl, { attributes: true, attributeFilter: ["class", "style"] });
+
+      // Welcome बटन क्लिक गर्दा पनि देखाउने
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("button, a") && splashEl.contains(e.target)) {
+          setTimeout(showBookAfterWelcome, 500);
+        }
+      });
+    }
+
+    let currentPage = 0;
+
+    function renderBookPage(index) {
+      const p = TRAVEL_BOOK_PAGES[index];
+      const mediaHtml = (p.media || []).map((item) => {
+        if (item.type === "video") {
+          return `<video src="${item.src}" controls playsinline></video>`;
+        }
+        if (item.type === "youtube") {
+          return `<iframe src="${item.src}" frameborder="0" allowfullscreen></iframe>`;
+        }
+        return `<img src="${item.src}" alt="${item.alt || p.title}" loading="lazy" />`;
+      }).join("");
+
+      pageEl.innerHTML = `
+        <div class="tbook-page-meta">
+          <span>${p.location || ""}</span>
+          <span>🇳🇵 Travelling Books</span>
+        </div>
+        <h2 class="tbook-page-title">${p.title || ""}</h2>
+        <p class="tbook-page-story">${p.story || ""}</p>
+        <div class="tbook-media-grid">${mediaHtml}</div>
+      `;
+
+      counterEl.textContent = `Page ${index + 1} of ${TRAVEL_BOOK_PAGES.length}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === TRAVEL_BOOK_PAGES.length - 1;
+    }
+
+    function flipTo(newIndex) {
+      pageEl.classList.add("flipping");
+      setTimeout(() => {
+        currentPage = newIndex;
+        renderBookPage(currentPage);
+        pageEl.classList.remove("flipping");
+      }, 200);
+    }
+
+    dockEl.addEventListener("click", () => {
+      mistEl.classList.add("active");
+      setTimeout(() => {
+        renderBookPage(currentPage);
+        modalEl.classList.add("open");
+      }, 420);
+      setTimeout(() => {
+        mistEl.classList.remove("active");
+      }, 950);
+    });
+
+    closeBtn.addEventListener("click", () => modalEl.classList.remove("open"));
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) modalEl.classList.remove("open");
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentPage > 0) flipTo(currentPage - 1);
+    });
+    nextBtn.addEventListener("click", () => {
+      if (currentPage < TRAVEL_BOOK_PAGES.length - 1) flipTo(currentPage + 1);
+    });
+  })();
+</script>
 </body>
 </html>
