@@ -766,7 +766,6 @@
     <div class="sun-glow"></div>
 
     <div class="flag-stage" title="Flag of Nepal">
-      <!-- Authentic Double-Pennant Silhouette of Nepal's Flag -->
       <svg class="nepal-flag-svg" viewBox="0 0 120 146" xmlns="http://www.w3.org/2000/svg">
         <polygon points="10,6 106,56 44,56 110,126 10,126" fill="#DC143C" stroke="#003893" stroke-width="6" stroke-linejoin="round"/>
         <line x1="10" y1="6" x2="10" y2="142" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
@@ -830,7 +829,7 @@
     </div>
   </section>
 
-  <!-- ==================== TRAVELER QUESTIONS (COUNTRY, WHY TRAVEL, WHY NEPAL, WHICH PLACES) ==================== -->
+  <!-- ==================== TRAVELER QUESTIONS ==================== -->
   <section id="traveler-profile" class="page-section">
     <div class="section-head">
       <div class="section-kicker">Interactive Traveler Check-In</div>
@@ -840,7 +839,6 @@
 
     <div class="questionnaire-card">
       <div class="q-grid">
-        <!-- Question 1: Which country are you from? -->
         <div class="q-block">
           <h3>1. Which country are you from?</h3>
           <p class="hint">Select your home country or type any country.</p>
@@ -863,7 +861,6 @@
           <input type="text" id="customCountryInput" placeholder="Or type your country name..." style="margin-top: 10px;" />
         </div>
 
-        <!-- Question 2: Why do you love to travel? -->
         <div class="q-block">
           <h3>2. Why do you love to travel?</h3>
           <p class="hint">Tap what drives you or write your own reason.</p>
@@ -877,7 +874,6 @@
           <input type="text" id="customWhyTravel" placeholder="Your own reason for loving travel..." style="margin-top: 10px;" />
         </div>
 
-        <!-- Question 3: Why did you choose Nepal? -->
         <div class="q-block">
           <h3>3. Why did you choose Nepal?</h3>
           <p class="hint">What makes Nepal impossible to skip?</p>
@@ -891,7 +887,6 @@
           <input type="text" id="customWhyNepal" placeholder="Why Nepal for you? (e.g., bucket list, roots, adventure...)" style="margin-top: 10px;" />
         </div>
 
-        <!-- Question 4: Which places in Nepal do you want to visit? -->
         <div class="q-block">
           <h3>4. Which places in Nepal do you want to visit?</h3>
           <p class="hint">Select destinations here or click "Add to My Trip" on any card below.</p>
@@ -900,7 +895,6 @@
         </div>
       </div>
 
-      <!-- Live Summary -->
       <div class="profile-summary-box" id="profileSummary">
         <div class="summary-top">
           <strong>Your Live Adventure Passport</strong>
@@ -913,7 +907,7 @@
     </div>
   </section>
 
-  <!-- ==================== ALL TOURIST DESTINATIONS, PHOTOS, INFO & PLANNING ==================== -->
+  <!-- ==================== ALL TOURIST DESTINATIONS ==================== -->
   <section id="destinations" class="page-section" style="padding-top: 10px;">
     <div class="section-head">
       <div class="section-kicker">Complete Nepal Travel Directory</div>
@@ -965,11 +959,11 @@
           We do adventure everywhere — where we meet nature, adventure starts! Step out of comfort zones, respect every mountain and village, and travel with an open heart.
         </p>
         <div style="margin-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-  <button type="button" id="savePassportBtn" class="btn-sm primary" style="padding: 10px 20px; font-size: 0.92rem;">
-    Save My Adventure Passport
-  </button>
-  <span id="submitStatus" style="font-size: 0.88rem; font-weight: 600;"></span>
-</div>
+          <button type="button" id="savePassportBtn" class="btn-sm primary" style="padding: 10px 20px; font-size: 0.92rem;">
+            Save My Adventure Passport
+          </button>
+          <span id="submitStatus" style="font-size: 0.88rem; font-weight: 600;"></span>
+        </div>
       </div>
     </div>
 
@@ -980,26 +974,28 @@
       </p>
     </div>
   </footer>
-<div style="position: fixed; top: 18px; right: 18px; z-index: 9999;">
-  <button type="button" id="sharePageBtn" class="btn-sm" style="width: 38px; height: 38px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" title="Share" aria-label="Share">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="18" cy="5" r="3"></circle>
-      <circle cx="6" cy="12" r="3"></circle>
-      <circle cx="18" cy="19" r="3"></circle>
-      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-    </svg>
-  </button>
 
-  <div id="shareMenu" style="display: none; position: absolute; top: 46px; right: 0; background: #ffffff; border: 1px solid #d1d5db; border-radius: 10px; padding: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); min-width: 195px;">
-    <a id="fbShareLink" href="#" target="_blank" rel="noopener noreferrer" style="display: block; padding: 8px 12px; text-decoration: none; color: #111827; border-radius: 6px; font-size: 0.9rem;">
-      Share on Facebook
-    </a>
-    <button type="button" id="copyUrlBtn" style="display: block; width: 100%; text-align: left; background: none; border: none; padding: 8px 12px; color: #111827; border-radius: 6px; font-size: 0.9rem; cursor: pointer;">
-      Copy Link (for Instagram & others)
+  <div style="position: fixed; top: 18px; right: 18px; z-index: 9999;">
+    <button type="button" id="sharePageBtn" class="btn-sm" style="width: 38px; height: 38px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" title="Share" aria-label="Share">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+      </svg>
     </button>
+
+    <div id="shareMenu" style="display: none; position: absolute; top: 46px; right: 0; background: #ffffff; border: 1px solid #d1d5db; border-radius: 10px; padding: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); min-width: 195px;">
+      <a id="fbShareLink" href="#" target="_blank" rel="noopener noreferrer" style="display: block; padding: 8px 12px; text-decoration: none; color: #111827; border-radius: 6px; font-size: 0.9rem;">
+        Share on Facebook
+      </a>
+      <button type="button" id="copyUrlBtn" style="display: block; width: 100%; text-align: left; background: none; border: none; padding: 8px 12px; color: #111827; border-radius: 6px; font-size: 0.9rem; cursor: pointer;">
+        Copy Link (for Instagram & others)
+      </button>
+    </div>
   </div>
-</div>
+
   <script>
     const DESTINATIONS = [
       {
@@ -1396,1165 +1392,674 @@
 
     renderDestinations();
     renderSummary();
-    </script>
- <script>
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3s5d-cIkBLVhImd9ku4GjLDQ8sVdUjg9lrDZHTzU1UZjnzWlD-cndiiIH-1gPKpX2gw/exec";
+  </script>
 
-  const savePassportBtn = document.getElementById("savePassportBtn");
-  const submitStatus = document.getElementById("submitStatus");
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3s5d-cIkBLVhImd9ku4GjLDQ8sVdUjg9lrDZHTzU1UZjnzWlD-cndiiIH-1gPKpX2gw/exec";
 
-  savePassportBtn.addEventListener("click", async () => {
-    const country = getActiveCountry();
+    const savePassportBtn = document.getElementById("savePassportBtn");
+    const submitStatus = document.getElementById("submitStatus");
 
-    const travelList = Array.from(state.whyTravel);
-    if (customWhyTravel.value.trim()) travelList.push(customWhyTravel.value.trim());
+    savePassportBtn.addEventListener("click", async () => {
+      const country = getActiveCountry();
 
-    const nepalList = Array.from(state.whyNepal);
-    if (customWhyNepal.value.trim()) nepalList.push(customWhyNepal.value.trim());
+      const travelList = Array.from(state.whyTravel);
+      if (customWhyTravel.value.trim()) travelList.push(customWhyTravel.value.trim());
 
-    const placesList = Array.from(state.places);
-    const note = customPlacesNote.value.trim();
+      const nepalList = Array.from(state.whyNepal);
+      if (customWhyNepal.value.trim()) nepalList.push(customWhyNepal.value.trim());
 
-    if (!country && travelList.length === 0 && nepalList.length === 0 && placesList.length === 0 && !note) {
-      submitStatus.style.color = "#b91c1c";
-      submitStatus.textContent = "Please fill in at least one option before saving.";
-      return;
-    }
+      const placesList = Array.from(state.places);
+      const note = customPlacesNote.value.trim();
 
-    const payload = {
-      country: country || "Not specified",
-      whyTravel: travelList.join(", "),
-      whyNepal: nepalList.join(", "),
-      places: placesList.join(", "),
-      note: note
-    };
-
-    savePassportBtn.disabled = true;
-    savePassportBtn.textContent = "Saving...";
-    submitStatus.style.color = "#1e3a8a";
-    submitStatus.textContent = "Sending your details...";
-
-    try {
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-
-      submitStatus.style.color = "#14532d";
-      submitStatus.textContent = "Saved! Your Adventure Passport has been recorded.";
-      savePassportBtn.textContent = "Saved ✓";
-    } catch (error) {
-      submitStatus.style.color = "#b91c1c";
-      submitStatus.textContent = "Could not save. Please try again.";
-      savePassportBtn.textContent = "Save My Adventure Passport";
-    } finally {
-      savePassportBtn.disabled = false;
-    }
-  });
-   const sharePageBtn = document.getElementById("sharePageBtn");
-  const shareMenu = document.getElementById("shareMenu");
-  const fbShareLink = document.getElementById("fbShareLink");
-  const copyUrlBtn = document.getElementById("copyUrlBtn");
-
-  const shareUrl = window.location.href;
-  const shareTitle = document.title || "Travelling Nepal";
-  const shareText = "Check out my Nepal travel adventure plan on Travelling Nepal!";
-
-  if (fbShareLink) {
-    fbShareLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
-  }
-
-  async function copyPageUrl() {
-    const doneMsg = "Link copied! You can paste it on Instagram or anywhere.";
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-    } catch (err) {
-      const tempInput = document.createElement("input");
-      tempInput.value = shareUrl;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand("copy");
-      document.body.removeChild(tempInput);
-    }
-    if (submitStatus) {
-      submitStatus.style.color = "#14532d";
-      submitStatus.textContent = doneMsg;
-    } else {
-      alert(doneMsg);
-    }
-  }
-
-  if (sharePageBtn) {
-    sharePageBtn.addEventListener("click", async (e) => {
-      e.stopPropagation();
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: shareTitle,
-            text: shareText,
-            url: shareUrl
-          });
-          return;
-        } catch (err) {
-          if (err.name === "AbortError") return;
-        }
+      if (!country && travelList.length === 0 && nepalList.length === 0 && placesList.length === 0 && !note) {
+        submitStatus.style.color = "#b91c1c";
+        submitStatus.textContent = "Please fill in at least one option before saving.";
+        return;
       }
-      if (shareMenu) {
-        const isOpen = shareMenu.style.display === "block";
-        shareMenu.style.display = isOpen ? "none" : "block";
+
+      const payload = {
+        country: country || "Not specified",
+        whyTravel: travelList.join(", "),
+        whyNepal: nepalList.join(", "),
+        places: placesList.join(", "),
+        note: note
+      };
+
+      savePassportBtn.disabled = true;
+      savePassportBtn.textContent = "Saving...";
+      submitStatus.style.color = "#1e3a8a";
+      submitStatus.textContent = "Sending your details...";
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        submitStatus.style.color = "#14532d";
+        submitStatus.textContent = "Saved! Your Adventure Passport has been recorded.";
+        savePassportBtn.textContent = "Saved ✓";
+      } catch (error) {
+        submitStatus.style.color = "#b91c1c";
+        submitStatus.textContent = "Could not save. Please try again.";
+        savePassportBtn.textContent = "Save My Adventure Passport";
+      } finally {
+        savePassportBtn.disabled = false;
       }
     });
-  }
 
-  if (copyUrlBtn) {
-    copyUrlBtn.addEventListener("click", async (e) => {
-      e.stopPropagation();
-      await copyPageUrl();
+    const sharePageBtn = document.getElementById("sharePageBtn");
+    const shareMenu = document.getElementById("shareMenu");
+    const fbShareLink = document.getElementById("fbShareLink");
+    const copyUrlBtn = document.getElementById("copyUrlBtn");
+
+    const shareUrl = window.location.href;
+    const shareTitle = document.title || "Travelling Nepal";
+    const shareText = "Check out my Nepal travel adventure plan on Travelling Nepal!";
+
+    if (fbShareLink) {
+      fbShareLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+    }
+
+    async function copyPageUrl() {
+      const doneMsg = "Link copied! You can paste it on Instagram or anywhere.";
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+      } catch (err) {
+        const tempInput = document.createElement("input");
+        tempInput.value = shareUrl;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      }
+      if (submitStatus) {
+        submitStatus.style.color = "#14532d";
+        submitStatus.textContent = doneMsg;
+      } else {
+        alert(doneMsg);
+      }
+    }
+
+    if (sharePageBtn) {
+      sharePageBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: shareTitle,
+              text: shareText,
+              url: shareUrl
+            });
+            return;
+          } catch (err) {
+            if (err.name === "AbortError") return;
+          }
+        }
+        if (shareMenu) {
+          const isOpen = shareMenu.style.display === "block";
+          shareMenu.style.display = isOpen ? "none" : "block";
+        }
+      });
+    }
+
+    if (copyUrlBtn) {
+      copyUrlBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        await copyPageUrl();
+        if (shareMenu) shareMenu.style.display = "none";
+      });
+    }
+
+    document.addEventListener("click", () => {
       if (shareMenu) shareMenu.style.display = "none";
     });
-  }
+  </script>
 
-  document.addEventListener("click", () => {
-    if (shareMenu) shareMenu.style.display = "none";
-  });
-</script>
-<!-- ==================== REAL 3D TRAVELLING BOOKS (500 PAGES + MOUNTAIN ANIMATION) ==================== -->
-<style>
-  /* सानो बुक बटन — पोजिसन पहिलेकै (left: 20px; bottom: 20px) */
-  .tbook-dock {
-    position: fixed;
-    left: 20px;
-    bottom: 20px;
-    z-index: 900;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    user-select: none;
-    transition: transform 0.25s ease;
-  }
-  .tbook-dock.tbook-visible { display: flex; }
-  .tbook-dock:hover { transform: translateY(-6px) scale(1.04); }
-  .tbook-mini {
-    width: 78px;
-    height: 102px;
-    border-radius: 4px 10px 10px 4px;
-    position: relative;
-    overflow: hidden;
-    border: 2px solid #f59e0b;
-    border-left: 7px solid #7f1d1d;
-    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.45), inset 0 0 12px rgba(0, 0, 0, 0.35);
-    background: linear-gradient(160deg, #0f172a, #1e3a8a);
-  }
-  .tbook-mini img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.94); }
-  .tbook-flag-badge {
-    position: absolute; top: 5px; right: 5px;
-    background: rgba(127, 29, 29, 0.9); color: #fef08a;
-    border: 1px solid #f59e0b; border-radius: 4px;
-    padding: 1px 4px; font-size: 8px; font-weight: 800; line-height: 1.2;
-  }
-  .tbook-mini-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(15, 23, 42, 0.85), transparent 58%);
-    display: flex; align-items: flex-end; justify-content: center;
-    padding: 5px; color: #fef08a; font-size: 8.5px; font-weight: 800;
-    letter-spacing: 0.03em; text-align: center;
-  }
-  .tbook-label {
-    background: rgba(28, 25, 23, 0.9); color: #fde68a;
-    border: 1px solid #f59e0b; border-radius: 999px;
-    padding: 3px 10px; font-size: 11px; font-weight: 700;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); white-space: nowrap;
-  }
-
-  /* ===== हिमालमा गएजस्तो Cloud, Mist & Snow Opening Animation ===== */
-  #tbook-mountain-intro {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    pointer-events: none;
-    opacity: 0;
-    visibility: hidden;
-    background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.98) 0%, rgba(224, 242, 254, 0.92) 45%, rgba(15, 23, 42, 0.85) 100%);
-    backdrop-filter: blur(10px);
-    transition: opacity 0.45s ease, visibility 0.45s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  #tbook-mountain-intro.active { opacity: 1; visibility: visible; }
-  .cloud-layer-left, .cloud-layer-right {
-    position: absolute;
-    top: -10%;
-    width: 65%;
-    height: 120%;
-    background: radial-gradient(ellipse at center, rgba(255,255,255,0.98) 0%, rgba(224,242,254,0.88) 45%, transparent 72%);
-    transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .cloud-layer-left { left: -12%; transform: translateX(0); }
-  .cloud-layer-right { right: -12%; transform: translateX(0); }
-  #tbook-mountain-intro.parting .cloud-layer-left { transform: translateX(-85%); }
-  #tbook-mountain-intro.parting .cloud-layer-right { transform: translateX(85%); }
-  .snow-flake {
-    position: absolute;
-    top: -10px;
-    width: 7px;
-    height: 7px;
-    background: #fff;
-    border-radius: 50%;
-    opacity: 0.9;
-    box-shadow: 0 0 8px rgba(255,255,255,0.9);
-    animation: fallSnow 1.4s linear infinite;
-  }
-  @keyframes fallSnow {
-    0% { transform: translateY(0) translateX(0); opacity: 0.95; }
-    100% { transform: translateY(105vh) translateX(35px); opacity: 0.1; }
-  }
-  .mountain-intro-text {
-    position: relative;
-    z-index: 3;
-    text-align: center;
-    color: #0c4a6e;
-    text-shadow: 0 2px 14px rgba(255,255,255,0.95);
-    font-family: 'Cinzel', serif;
-  }
-  .mountain-intro-text h2 { font-size: clamp(1.3rem, 3.2vw, 2.2rem); margin-bottom: 4px; }
-  .mountain-intro-text p { font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-
-  /* ===== REAL 3D OPEN BOOK MODAL ===== */
-  #tbook-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 9998;
-    background: radial-gradient(circle at center, rgba(30, 58, 138, 0.45), rgba(2, 6, 23, 0.92));
-    backdrop-filter: blur(8px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  #tbook-modal.open { display: flex; }
-
-  .real-book-frame {
-    width: 100%;
-    max-width: 1040px;
-    max-height: 92vh;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    animation: bookRise 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  @keyframes bookRise {
-    from { opacity: 0; transform: scale(0.86) translateY(28px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-  }
-
-  .real-book-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    background: linear-gradient(120deg, #450a0a, #7f1d1d, #1e3a8a);
-    color: #fff;
-    padding: 10px 16px;
-    border-radius: 12px;
-    border: 2px solid #f59e0b;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-  }
-  .real-book-topbar h3 {
-    font-family: 'Cinzel', serif;
-    font-size: 1rem;
-    color: #fef08a;
-    margin: 0;
-  }
-  .tbook-close {
-    background: rgba(255,255,255,0.16);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.45);
-    border-radius: 8px;
-    padding: 5px 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  /* किताबको बाहिरी कभर र भित्री २ पाना */
-  .book-cover-wrapper {
-    background: #5c1616; /* hardcover border */
-    padding: 10px 14px 12px;
-    border-radius: 10px;
-    border: 2px solid #d97706;
-    box-shadow: 0 28px 65px rgba(0,0,0,0.65), inset 0 0 18px rgba(0,0,0,0.5);
-    perspective: 1800px;
-    position: relative;
-  }
-  .book-spread {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: #fcf7eb;
-    border-radius: 6px;
-    min-height: 460px;
-    max-height: 66vh;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 0 16px rgba(0,0,0,0.35);
-    transform-style: preserve-3d;
-  }
-  /* बीचको सिलाइ / Spine shadow */
-  .book-spread::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 34px;
-    transform: translateX(-50%);
-    background: linear-gradient(90deg, rgba(60,30,10,0) 0%, rgba(60,30,10,0.16) 44%, rgba(30,15,5,0.34) 50%, rgba(60,30,10,0.16) 56%, rgba(60,30,10,0) 100%);
-    pointer-events: none;
-    z-index: 4;
-  }
-
-  .book-leaf {
-    padding: 24px 26px 20px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    background-color: #fcf7eb;
-    background-image:
-      linear-gradient(to bottom, transparent 96%, rgba(120, 53, 15, 0.06) 100%);
-    background-size: 100% 26px;
-    color: #292524;
-    transform-origin: center left;
-    transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.35s ease;
-  }
-  .book-leaf.left-leaf {
-    border-right: 1px solid rgba(120, 53, 15, 0.14);
-    box-shadow: inset -12px 0 24px rgba(120, 53, 15, 0.06);
-  }
-  .book-leaf.right-leaf {
-    box-shadow: inset 12px 0 24px rgba(120, 53, 15, 0.06);
-  }
-
-  /* Real 3D Page Flip Animation */
-  .book-spread.flip-next .right-leaf {
-    animation: flipPageNext 0.55s cubic-bezier(0.4, 0.0, 0.2, 1);
-    transform-origin: left center;
-  }
-  .book-spread.flip-prev .left-leaf {
-    animation: flipPagePrev 0.55s cubic-bezier(0.4, 0.0, 0.2, 1);
-    transform-origin: right center;
-  }
-  @keyframes flipPageNext {
-    0% { transform: rotateY(0deg); opacity: 1; }
-    50% { transform: rotateY(-58deg); opacity: 0.45; }
-    100% { transform: rotateY(0deg); opacity: 1; }
-  }
-  @keyframes flipPagePrev {
-    0% { transform: rotateY(0deg); opacity: 1; }
-    50% { transform: rotateY(58deg); opacity: 0.45; }
-    100% { transform: rotateY(0deg); opacity: 1; }
-  }
-
-  .leaf-kicker {
-    font-size: 0.72rem;
-    font-weight: 800;
-    color: #991b1b;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-    display: flex;
-    justify-content: space-between;
-  }
-  .leaf-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(1.15rem, 2.2vw, 1.55rem);
-    color: #1c1917;
-    margin-bottom: 10px;
-    border-bottom: 1px dashed #d6cbb9;
-    padding-bottom: 6px;
-  }
-  .leaf-story {
-    font-size: 0.94rem;
-    line-height: 1.72;
-    color: #3f3b37;
-    white-space: pre-line;
-    margin-bottom: 14px;
-  }
-  .leaf-media {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin-top: auto;
-  }
-  .leaf-media img,
-  .leaf-media video,
-  .leaf-media iframe {
-    width: 100%;
-    max-height: 220px;
-    object-fit: cover;
-    border-radius: 6px;
-    border: 4px solid #fff;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-    background: #0f172a;
-  }
-  .leaf-page-num {
-    margin-top: 12px;
-    padding-top: 8px;
-    border-top: 1px solid rgba(120, 53, 15, 0.12);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #78716c;
-    text-align: center;
-    font-family: 'Cinzel', serif;
-  }
-
-  /* तलको Navigation + Jump to 500 Pages */
-  .real-book-controls {
-    background: #fff7ed;
-    border: 2px solid #f59e0b;
-    border-radius: 12px;
-    padding: 10px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .tbook-nav-btn {
-    background: #7f1d1d;
-    color: #fef08a;
-    border: 1px solid #f59e0b;
-    border-radius: 8px;
-    padding: 7px 14px;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 0.86rem;
-  }
-  .tbook-nav-btn:disabled {
-    background: #d6d3d1;
-    color: #78716c;
-    border-color: #a8a29e;
-    cursor: not-allowed;
-  }
-  .jump-wrap {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #7f1d1d;
-  }
-  .jump-wrap input {
-    width: 68px;
-    padding: 5px 8px;
-    border-radius: 6px;
-    border: 1px solid #d97706;
-    text-align: center;
-    font-weight: 700;
-  }
-
-  @media (max-width: 760px) {
-    .book-spread { grid-template-columns: 1fr; max-height: 62vh; }
-    .book-spread::after { display: none; }
-    .book-leaf.left-leaf { border-right: none; border-bottom: 2px dashed #d6cbb9; }
-  }
-</style>
-
-<!-- सानो बुक आइकन (पोजिसन पहिलेकै) -->
-<div class="tbook-dock" id="tbookOpenBtn" title="Open Travelling Books">
-  <div class="tbook-mini">
-    <span class="tbook-flag-badge">🇳🇵 PEAK</span>
-    <img id="tbookCoverImg" src="Screenshot 2026-12-17 231659.png" alt="Travelling Books Cover" />
-    <div class="tbook-mini-overlay">HIMALAYAN<br/>DIARY</div>
-  </div>
-  <span class="tbook-label">Travelling Books</span>
-</div>
-
-<!-- हिमालको बादल र हिउँ एनिमेसन -->
-<div id="tbook-mountain-intro" aria-hidden="true">
-  <div class="cloud-layer-left"></div>
-  <div class="cloud-layer-right"></div>
-  <div class="snow-flake" style="left:12%; animation-delay:0s;"></div>
-  <div class="snow-flake" style="left:28%; animation-delay:0.25s; width:5px; height:5px;"></div>
-  <div class="snow-flake" style="left:45%; animation-delay:0.5s;"></div>
-  <div class="snow-flake" style="left:62%; animation-delay:0.15s; width:6px; height:6px;"></div>
-  <div class="snow-flake" style="left:78%; animation-delay:0.4s;"></div>
-  <div class="snow-flake" style="left:88%; animation-delay:0.65s; width:5px; height:5px;"></div>
-  <div class="mountain-intro-text">
-    <h2>Entering the Himalayas</h2>
-    <p>Opening Himalayan Diary (500 Pages)...</p>
-  </div>
-</div>
-
-<!-- Real Open 2-Page Book Modal -->
-<div id="tbook-modal" role="dialog" aria-modal="true" aria-label="Himalayan Diary Real Book">
-  <div class="real-book-frame">
-    <div class="real-book-topbar">
-      <h3>📖 Himalayan Diary — Travelling Books</h3>
-      <button type="button" class="tbook-close" id="tbookCloseBtn">Close Book ✕</button>
-    </div>
-
-    <div class="book-cover-wrapper">
-      <div class="book-spread" id="bookSpread">
-        <div class="book-leaf left-leaf" id="leftPageContent"></div>
-        <div class="book-leaf right-leaf" id="rightPageContent"></div>
-      </div>
-    </div>
-
-    <div class="real-book-controls">
-      <button type="button" class="tbook-nav-btn" id="tbookPrevBtn">← Prev Spread</button>
-      <div class="jump-wrap">
-        <span id="tbookSpreadLabel">Pages 1–2 of 500</span>
-        <input type="number" id="jumpPageInput" min="1" max="500" value="1" aria-label="Jump to page number" />
-        <button type="button" class="tbook-nav-btn" id="jumpPageBtn" style="padding:5px 10px;">Go</button>
-      </div>
-      <button type="button" class="tbook-nav-btn" id="tbookNextBtn">Next Spread →</button>
-    </div>
-  </div>
-</div>
-
-<script>
-  // किताबको कुल पेज क्षमता (500 Pages)
-  const MAX_BOOK_PAGES = 500;
-
-  // किताबको कभर फोटो
-  const BOOK_COVER_PHOTO = "Screenshot 2026-12-17 231659.png";
-
-  // जति चाहिन्छ त्यति पेज थप्नुहोस् (Page 1 देखि Page 500 सम्म)
-  // हरेक पेजमा: page, location, title, story, media (image / video / youtube)
-  const BOOK_ENTRIES = {
-    1: {
-      location: "Chapter 1 • Upper Mustang",
-      title: "Mustang — Land of Wind & Cliffs",
-      story: "Mustang ko sukka pahad, nilo aakash ra chiso hawa le arko nai duniya ma pugeko jasto feel hunchha. Yaha ko hariek mod ma afnai katha ra shanti chha.",
-      media: [
-        { type: "image", src: "Screenshot 2026-12-17 231659.png", alt: "Himalayan Diary Mustang" }
-        // भिडियो राख्न: { type: "video", src: "mustang.mp4" }
-      ]
-    },
-    2: {
-      location: "Chapter 1 • Memories & Trail Notes",
-      title: "Across the Himalayan Lake",
-      story: "Taal ko chiso pani, mathi bata dekhine seto himal ra haawa ma farfaraune Nepal ko jhanda — yo yaatra ko sabai bhanda yaadgaar kshan thiyo.",
-      media: [
-        { type: "image", src: "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=900&q=80", alt: "Mustang Valley" }
-      ]
-    },
-    3: {
-      location: "Chapter 2 • Lake City",
-      title: "Pokhara — Mirror of Annapurna",
-      story: "Phewa taal ko shant pani ma Machhapuchhre ko chhaya herdai boat chalaunu ra bihana Sarangkot bata sunrise hernu sabai bhanda ramro anubhav ho.",
-      media: [
-        { type: "image", src: "https://images.unsplash.com/photo-1582650625119-3a31f8fa2699?auto=format&fit=crop&w=900&q=80", alt: "Pokhara Lake" }
-      ]
+  <!-- ===== HIMALAYAN DIARY: 3D TRAVELLING BOOKS (WITH ANIMATIONS & 52 DESTINATIONS) START ===== -->
+  <style>
+    /* 3D Animated Bottom-Left Dock Button */
+    #tbookOpenBtn {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 99998;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(251, 191, 36, 0.7);
+      border-radius: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 16px rgba(212, 175, 55, 0.25);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      animation: hdFloat 3.2s ease-in-out infinite;
     }
-    // 4, 5, 6 ... 500 सम्म यही तरिकाले थप्दै जानुहोस्!
-  };
-
-  (function () {
-    const dockEl = document.getElementById("tbookOpenBtn");
-    const coverImg = document.getElementById("tbookCoverImg");
-    const introEl = document.getElementById("tbook-mountain-intro");
-    const modalEl = document.getElementById("tbook-modal");
-    const closeBtn = document.getElementById("tbookCloseBtn");
-    const spreadEl = document.getElementById("bookSpread");
-    const leftEl = document.getElementById("leftPageContent");
-    const rightEl = document.getElementById("rightPageContent");
-    const prevBtn = document.getElementById("tbookPrevBtn");
-    const nextBtn = document.getElementById("tbookNextBtn");
-    const labelEl = document.getElementById("tbookSpreadLabel");
-    const jumpInput = document.getElementById("jumpPageInput");
-    const jumpBtn = document.getElementById("jumpPageBtn");
-
-    if (coverImg && BOOK_COVER_PHOTO) coverImg.src = BOOK_COVER_PHOTO;
-
-    // Welcome splash सकिएपछि मात्र किताब देखाउने
-    function showBookAfterWelcome() {
-      dockEl.classList.add("tbook-visible");
+    #tbookOpenBtn:hover {
+      animation-play-state: paused;
+      transform: translateY(-4px) scale(1.04) rotateX(6deg);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(212, 175, 55, 0.45);
     }
-    const splashEl = document.getElementById("intro-splash");
-    if (!splashEl) {
-      setTimeout(showBookAfterWelcome, 1000);
-    } else {
-      const obs = new MutationObserver(() => {
-        if (splashEl.classList.contains("hidden")) {
-          showBookAfterWelcome();
-          obs.disconnect();
-        }
-      });
-      obs.observe(splashEl, { attributes: true, attributeFilter: ["class"] });
-      const enterBtn = document.getElementById("enterSiteBtn");
-      if (enterBtn) enterBtn.addEventListener("click", () => setTimeout(showBookAfterWelcome, 450));
+    #tbookOpenBtn .hd-book-icon {
+      font-size: 19px;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+    #tbookOpenBtn:hover .hd-book-icon {
+      transform: rotate(-10deg) scale(1.15);
     }
 
-    let leftPageNum = 1; // हमेशा विषम नम्बर (1, 3, 5, ... 499)
+    @keyframes hdFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
 
-    function renderLeaf(container, pageNum) {
-      const entry = BOOK_ENTRIES[pageNum];
-      if (!entry) {
-        container.innerHTML = `
-          <div class="leaf-kicker"><span>Blank Journal Page</span><span>🇳🇵 Travelling Nepal</span></div>
-          <h2 class="leaf-title">Page ${pageNum} — Open for Your Story</h2>
-          <p class="leaf-story">Yo page ahile khali chha. Code ma <strong>BOOK_ENTRIES[${pageNum}]</strong> bhitra afno title, travelling story, photos wa videos jati pani add garna saknuhunchha.</p>
-          <div class="leaf-page-num">— Page ${pageNum} —</div>
-        `;
-        return;
-<!-- ==================== CLEAN 3D NEPAL BOOK ==================== -->
-<style>
-  .tbook-dock{position:fixed;left:20px;bottom:20px;z-index:9990;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
-  .tbook-mini{width:78px;height:102px;border-radius:4px 10px 10px 4px;overflow:hidden;border:2px solid #f59e0b;border-left:7px solid #7f1d1d;background:#0f172a;position:relative;box-shadow:0 12px 26px rgba(0,0,0,.45)}
-  .tbook-mini img{width:100%;height:100%;object-fit:cover;display:block}
-  .tbook-label{background:#1c1917;color:#fde68a;border:1px solid #f59e0b;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700}
-  #tbookModal{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;background:rgba(10,15,28,.92);padding:16px;gap:10px}
-  #tbookModal.open{display:flex}
-  .tbook-bar{display:flex;justify-content:space-between;align-items:center;background:#450a0a;color:#fef08a;padding:10px 16px;border-radius:10px;border:1px solid #f59e0b}
-  .tbook-spread{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#5c1616;padding:8px;border-radius:10px;overflow:hidden}
-  .tbook-page{background:#fcf7eb;color:#1c1917;padding:20px;overflow:auto}
-<!-- ===== HIMALAYAN DIARY: 3D TRAVELLING BOOKS (WITH ANIMATIONS & 52 DESTINATIONS) START ===== -->
-<style>
-  /* 3D Animated Bottom-Left Dock Button */
-  #tbookOpenBtn {
-    position: fixed;
-    left: 18px;
-    bottom: 18px;
-    z-index: 99998;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 18px;
-    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-    color: #f8fafc;
-    border: 1px solid rgba(251, 191, 36, 0.7);
-    border-radius: 12px;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 16px rgba(212, 175, 55, 0.25);
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-    animation: hdFloat 3.2s ease-in-out infinite;
-  }
-  #tbookOpenBtn:hover {
-    animation-play-state: paused;
-    transform: translateY(-4px) scale(1.04) rotateX(6deg);
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(212, 175, 55, 0.45);
-  }
-  #tbookOpenBtn .hd-book-icon {
-    font-size: 19px;
-    display: inline-block;
-    transition: transform 0.3s ease;
-  }
-  #tbookOpenBtn:hover .hd-book-icon {
-    transform: rotate(-10deg) scale(1.15);
-  }
-
-  @keyframes hdFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-  }
-
-  /* Fullscreen Modal with 3D Perspective */
-  #tbookModal {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: rgba(9, 13, 22, 0.88);
-    backdrop-filter: blur(7px);
-    padding: 16px;
-    perspective: 1400px;
-    font-family: system-ui, -apple-system, sans-serif;
-    opacity: 0;
-    transition: opacity 0.28s ease;
-  }
-  #tbookModal.hd-open {
-    display: flex;
-    opacity: 1;
-  }
-
-  .hd-book-shell {
-    width: 100%;
-    max-width: 980px;
-    height: min(90vh, 740px);
-    background: #fcfaf5;
-    color: #1e293b;
-    border-radius: 16px;
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border: 2px solid #d4af37;
-    transform: rotateX(12deg) scale(0.92);
-    transform-origin: center bottom;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  #tbookModal.hd-open .hd-book-shell {
-    transform: rotateX(0deg) scale(1);
-  }
-
-  /* Header */
-  .hd-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 20px;
-    background: linear-gradient(90deg, #0f172a, #1e293b);
-    color: #f8fafc;
-    border-bottom: 2px solid #d4af37;
-  }
-  .hd-header h2 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-  }
-  .hd-close-btn {
-    background: rgba(255, 255, 255, 0.14);
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease, transform 0.15s ease;
-  }
-  .hd-close-btn:hover {
-    background: #dc2626;
-    transform: scale(1.05);
-  }
-
-  /* 3D Page Flip Container */
-  .hd-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px;
-    position: relative;
-    perspective: 1200px;
-    background: linear-gradient(to right, #efe7d6 0%, #fcfaf5 4%, #fcfaf5 96%, #efe7d6 100%);
-  }
-
-  .hd-page {
-    display: none;
-    transform-origin: left center;
-    backface-visibility: hidden;
-  }
-  .hd-page.hd-active {
-    display: block;
-    animation: hdPageFlipIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  @keyframes hdPageFlipIn {
-    0% {
+    /* Fullscreen Modal with 3D Perspective */
+    #tbookModal {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(7px);
+      padding: 16px;
+      perspective: 1400px;
+      font-family: system-ui, -apple-system, sans-serif;
       opacity: 0;
-      transform: rotateY(-22deg) translateX(-18px) scale(0.98);
+      transition: opacity 0.28s ease;
     }
-    100% {
+    #tbookModal.hd-open {
+      display: flex;
       opacity: 1;
-      transform: rotateY(0deg) translateX(0) scale(1);
     }
-  }
 
-  /* Map Container */
-  .hd-map-wrap {
-    width: 100%;
-    height: 360px;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid #cbd5e1;
-    background: #e2e8f0;
-    margin-top: 10px;
-  }
-  .hd-map-wrap iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .hd-map-fallback {
-    padding: 10px 12px;
-    font-size: 13px;
-    color: #475569;
-    background: #f1f5f9;
-    border-top: 1px solid #cbd5e1;
-  }
-  .hd-map-fallback a {
-    color: #0284c7;
-    font-weight: 600;
-    text-decoration: none;
-  }
+    .hd-book-shell {
+      width: 100%;
+      max-width: 980px;
+      height: min(90vh, 740px);
+      background: #fcfaf5;
+      color: #1e293b;
+      border-radius: 16px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 2px solid #d4af37;
+      transform: rotateX(12deg) scale(0.92);
+      transform-origin: center bottom;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #tbookModal.hd-open .hd-book-shell {
+      transform: rotateX(0deg) scale(1);
+    }
 
-  /* Search Bar */
-  .hd-search-box {
-    width: 100%;
-    padding: 10px 14px;
-    margin: 10px 0 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    font-size: 14px;
-    outline: none;
-    background: #fff;
-    box-sizing: border-box;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .hd-search-box:focus {
-    border-color: #d4af37;
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
-  }
+    /* Header */
+    .hd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border-bottom: 2px solid #d4af37;
+    }
+    .hd-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .hd-close-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .hd-close-btn:hover {
+      background: #dc2626;
+      transform: scale(1.05);
+    }
 
-  /* Destinations Grid */
-  .hd-dest-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 12px;
-  }
-  .hd-dest-card {
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-left: 4px solid #d4af37;
-    border-radius: 10px;
-    padding: 12px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .hd-dest-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
-  }
-  .hd-dest-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 4px;
-  }
-  .hd-dest-tag {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    color: #92400e;
-    background: #fef3c7;
-    padding: 2px 7px;
-    border-radius: 999px;
-    margin-bottom: 6px;
-  }
-  .hd-dest-desc {
-    font-size: 12.5px;
-    color: #475569;
-    line-height: 1.4;
-  }
+    /* 3D Page Flip Container */
+    .hd-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+      perspective: 1200px;
+      background: linear-gradient(to right, #efe7d6 0%, #fcfaf5 4%, #fcfaf5 96%, #efe7d6 100%);
+    }
 
-  /* 75 Districts Grid */
-  .hd-district-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 8px;
-    margin-top: 12px;
-  }
-  .hd-district-item {
-    padding: 7px 10px;
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    font-size: 13px;
-    color: #334155;
-    transition: background 0.15s ease, transform 0.15s ease;
-  }
-  .hd-district-item:hover {
-    background: #fef3c7;
-    transform: translateX(2px);
-  }
-  .hd-district-item span {
-    color: #b45309;
-    font-weight: 700;
-    margin-right: 4px;
-  }
+    .hd-page {
+      display: none;
+      transform-origin: left center;
+      backface-visibility: hidden;
+    }
+    .hd-page.hd-active {
+      display: block;
+      animation: hdPageFlipIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
-  /* Footer Controls */
-  .hd-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 20px;
-    background: #f1f5f9;
-    border-top: 1px solid #cbd5e1;
-  }
-  .hd-nav-btn {
-    background: #1e293b;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease, transform 0.15s ease;
-  }
-  .hd-nav-btn:hover:not(:disabled) {
-    background: #0f172a;
-    transform: translateY(-1px);
-  }
-  .hd-nav-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-  .hd-page-info {
-    font-size: 13px;
-    font-weight: 700;
-    color: #334155;
-  }
-</style>
+    @keyframes hdPageFlipIn {
+      0% {
+        opacity: 0;
+        transform: rotateY(-22deg) translateX(-18px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) translateX(0) scale(1);
+      }
+    }
 
-<!-- Bottom-Left Dock Button -->
-<button id="tbookOpenBtn" type="button" aria-label="Open Himalayan Diary">
-  <span class="hd-book-icon">📘</span>
-  <span>Himalayan Diary (52+)</span>
-</button>
+    /* Map Container */
+    .hd-map-wrap {
+      width: 100%;
+      height: 360px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #e2e8f0;
+      margin-top: 10px;
+    }
+    .hd-map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .hd-map-fallback {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #475569;
+      background: #f1f5f9;
+      border-top: 1px solid #cbd5e1;
+    }
+    .hd-map-fallback a {
+      color: #0284c7;
+      font-weight: 600;
+      text-decoration: none;
+    }
 
-<!-- Fullscreen 3D Modal Reader -->
-<div id="tbookModal" role="dialog" aria-modal="true" aria-labelledby="hdBookTitle">
-  <div class="hd-book-shell">
-    <div class="hd-header">
-      <h2 id="hdBookTitle">Himalayan Diary: Nepal Atlas</h2>
-      <button id="hdCloseBtn" class="hd-close-btn" type="button">Close ✕</button>
-    </div>
+    /* Search Bar */
+    .hd-search-box {
+      width: 100%;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hd-search-box:focus {
+      border-color: #d4af37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
 
-    <div class="hd-body">
-      <!-- Page 1: Cover & Nepal Map -->
-      <div class="hd-page hd-active" data-hd-page="0">
-        <h3 style="margin-top:0;">Nepal Atlas &amp; Interactive Map</h3>
-        <p style="font-size:14px; color:#475569; margin-bottom:8px;">
-          नेपालको भौगोलिक नक्सा र ५२+ पर्यटकीय गन्तव्यहरूको 3D गाइड। नक्सा लोड नभएमा तलको लिंकबाट सीधा OpenStreetMap मा हेर्न सकिन्छ।
-        </p>
-        <div class="hd-map-wrap">
-          <iframe
-            title="Nepal Map"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=80.0586%2C26.347%2C88.2015%2C30.447&amp;layer=mapnik">
-          </iframe>
+    /* Destinations Grid */
+    .hd-dest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .hd-dest-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #d4af37;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hd-dest-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+    }
+    .hd-dest-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .hd-dest-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .hd-dest-desc {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    /* 75 Districts Grid */
+    .hd-district-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .hd-district-item {
+      padding: 7px 10px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #334155;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .hd-district-item:hover {
+      background: #fef3c7;
+      transform: translateX(2px);
+    }
+    .hd-district-item span {
+      color: #b45309;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    /* Footer Controls */
+    .hd-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: #f1f5f9;
+      border-top: 1px solid #cbd5e1;
+    }
+    .hd-nav-btn {
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .hd-nav-btn:hover:not(:disabled) {
+      background: #0f172a;
+      transform: translateY(-1px);
+    }
+    .hd-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .hd-page-info {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+  </style>
+
+  <!-- Bottom-Left Dock Button -->
+  <button id="tbookOpenBtn" type="button" aria-label="Open Himalayan Diary">
+    <span class="hd-book-icon">📘</span>
+    <span>Himalayan Diary (52+)</span>
+  </button>
+
+  <!-- Fullscreen 3D Modal Reader -->
+  <div id="tbookModal" role="dialog" aria-modal="true" aria-labelledby="hdBookTitle">
+    <div class="hd-book-shell">
+      <div class="hd-header">
+        <h2 id="hdBookTitle">Himalayan Diary: Nepal Atlas</h2>
+        <button id="hdCloseBtn" class="hd-close-btn" type="button">Close ✕</button>
+      </div>
+
+      <div class="hd-body">
+        <!-- Page 1: Cover & Nepal Map -->
+        <div class="hd-page hd-active" data-hd-page="0">
+          <h3 style="margin-top:0;">Nepal Atlas &amp; Interactive Map</h3>
+          <p style="font-size:14px; color:#475569; margin-bottom:8px;">
+            नेपालको भौगोलिक नक्सा र ५२+ पर्यटकीय गन्तव्यहरूको 3D गाइड। नक्सा लोड नभएमा तलको लिंकबाट सीधा OpenStreetMap मा हेर्न सकिन्छ।
+          </p>
+          <div class="hd-map-wrap">
+            <iframe
+              title="Nepal Map"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=80.0586%2C26.347%2C88.2015%2C30.447&amp;layer=mapnik">
+            </iframe>
+          </div>
+          <div class="hd-map-fallback">
+            Map fallback: <a href="https://www.openstreetmap.org/#map=7/28.3949/84.1240" target="_blank" rel="noopener">Open Nepal Map in new tab ↗</a>
+          </div>
         </div>
-        <div class="hd-map-fallback">
-          Map fallback: <a href="https://www.openstreetmap.org/#map=7/28.3949/84.1240" target="_blank" rel="noopener">Open Nepal Map in new tab ↗</a>
+
+        <!-- Page 2: 52 Travelling Destinations -->
+        <div class="hd-page" data-hd-page="1">
+          <h3 style="margin-top:0;">52+ Travelling Destinations of Nepal</h3>
+          <p style="font-size:14px; color:#475569; margin-bottom:6px;">
+            तलको Search Box मा गन्तव्यको नाम वा क्षेत्र टाइप गरेर तुरुन्तै खोज्नुहोस्:
+          </p>
+          <input id="hdSearchInput" class="hd-search-box" type="text" placeholder="Search destination (e.g., Pokhara, Mustang, Everest, Chitwan)..." />
+          <div id="hdDestGrid" class="hd-dest-grid"></div>
+        </div>
+
+        <!-- Page 3: 75 Districts Index -->
+        <div class="hd-page" data-hd-page="2">
+          <h3 style="margin-top:0;">75 Districts Index (Classic Atlas)</h3>
+          <p style="font-size:14px; color:#475569;">
+            Himalayan Diary को परम्परागत ७५ जिल्लाको सूची:
+          </p>
+          <div id="hdDistrictGrid" class="hd-district-grid"></div>
         </div>
       </div>
 
-      <!-- Page 2: 52 Travelling Destinations -->
-      <div class="hd-page" data-hd-page="1">
-        <h3 style="margin-top:0;">52+ Travelling Destinations of Nepal</h3>
-        <p style="font-size:14px; color:#475569; margin-bottom:6px;">
-          तलको Search Box मा गन्तव्यको नाम वा क्षेत्र टाइप गरेर तुरुन्तै खोज्नुहोस्:
-        </p>
-        <input id="hdSearchInput" class="hd-search-box" type="text" placeholder="Search destination (e.g., Pokhara, Mustang, Everest, Chitwan)..." />
-        <div id="hdDestGrid" class="hd-dest-grid"></div>
+      <div class="hd-footer">
+        <button id="hdPrevBtn" class="hd-nav-btn" type="button">← Prev</button>
+        <span id="hdPageInfo" class="hd-page-info">Page 1 of 3</span>
+        <button id="hdNextBtn" class="hd-nav-btn" type="button">Next →</button>
       </div>
-
-      <!-- Page 3: 75 Districts Index -->
-      <div class="hd-page" data-hd-page="2">
-        <h3 style="margin-top:0;">75 Districts Index (Classic Atlas)</h3>
-        <p style="font-size:14px; color:#475569;">
-          Himalayan Diary को परम्परागत ७५ जिल्लाको सूची:
-        </p>
-        <div id="hdDistrictGrid" class="hd-district-grid"></div>
-      </div>
-    </div>
-
-    <div class="hd-footer">
-      <button id="hdPrevBtn" class="hd-nav-btn" type="button">← Prev</button>
-      <span id="hdPageInfo" class="hd-page-info">Page 1 of 3</span>
-      <button id="hdNextBtn" class="hd-nav-btn" type="button">Next →</button>
     </div>
   </div>
-</div>
 
-<script>
-  (function () {
-    "use strict";
+  <script>
+    (function () {
+      "use strict";
 
-    var openBtn = document.getElementById("tbookOpenBtn");
-    var modal = document.getElementById("tbookModal");
-    var closeBtn = document.getElementById("hdCloseBtn");
-    var prevBtn = document.getElementById("hdPrevBtn");
-    var nextBtn = document.getElementById("hdNextBtn");
-    var pageInfo = document.getElementById("hdPageInfo");
-    var pages = document.querySelectorAll("#tbookModal .hd-page");
-    var destGrid = document.getElementById("hdDestGrid");
-    var searchInput = document.getElementById("hdSearchInput");
-    var districtGrid = document.getElementById("hdDistrictGrid");
+      var openBtn = document.getElementById("tbookOpenBtn");
+      var modal = document.getElementById("tbookModal");
+      var closeBtn = document.getElementById("hdCloseBtn");
+      var prevBtn = document.getElementById("hdPrevBtn");
+      var nextBtn = document.getElementById("hdNextBtn");
+      var pageInfo = document.getElementById("hdPageInfo");
+      var pages = document.querySelectorAll("#tbookModal .hd-page");
+      var destGrid = document.getElementById("hdDestGrid");
+      var searchInput = document.getElementById("hdSearchInput");
+      var districtGrid = document.getElementById("hdDistrictGrid");
 
-    if (!openBtn || !modal) return;
+      if (!openBtn || !modal) return;
 
-    var currentPage = 0;
+      var currentPage = 0;
 
-    // 52 Travelling Destinations
-    var destinations = [
-      { name: "Kathmandu Durbar Square", tag: "Heritage", desc: "ऐतिहासिक दरबार, कुमारी घर र मल्लकालीन कला।" },
-      { name: "Swayambhunath", tag: "Heritage", desc: "काठमाडौं उपत्यका देखिने प्रसिद्ध महाचैत्य।" },
-      { name: "Pashupatinath Temple", tag: "Spiritual", desc: "बागमती किनारको विश्वप्रसिद्ध शिव मन्दिर।" },
-      { name: "Boudhanath Stupa", tag: "Spiritual", desc: "नेपालको सबैभन्दा ठूलो बौद्ध स्तूप।" },
-      { name: "Patan Durbar Square", tag: "Heritage", desc: "कृष्ण मन्दिर र काष्ठकलाका लागि प्रसिद्ध।" },
-      { name: "Bhaktapur Durbar Square", tag: "Heritage", desc: "न्यातापोला मन्दिर, जुजु धौ र नेवारी संस्कृति।" },
-      { name: "Nagarkot", tag: "Viewpoint", desc: "सूर्योदय र हिमशृङ्खला हेर्ने नजिकको हिल स्टेशन।" },
-      { name: "Chandragiri Hills", tag: "Viewpoint", desc: "केबलकार र काठमाडौं उपत्यकाको मनोरम दृश्य।" },
-      { name: "Dhulikhel", tag: "Viewpoint", desc: "शान्त पहाडी शहर र हिमाली दृश्य।" },
-      { name: "Namobuddha", tag: "Spiritual", desc: "काभ्रेको पवित्र बौद्ध तीर्थस्थल र गुम्बा।" },
-      { name: "Pokhara (Phewa Lake)", tag: "Lake & City", desc: "माछापुच्छ्रेको छायाँ र डुङ्गा शयर।" },
-      { name: "Sarangkot", tag: "Adventure", desc: "सूर्योदय र प्याराग्लाइडिङको मुख्य केन्द्र।" },
-      { name: "Begnas & Rupa Lake", tag: "Lake", desc: "शान्त वातावरण र प्राकृतिक सौन्दर्य।" },
-      { name: "Bandipur", tag: "Culture", desc: "संरक्षित नेवारी बजार र हिमाली दृश्य।" },
-      { name: "Ghandruk", tag: "Village", desc: "गुरुङ संस्कृति र अन्नपूर्ण हिमालको नजिकको दृश्य।" },
-      { name: "Poon Hill", tag: "Trekking", desc: "छोटो ट्रेकमा धौलागिरि र अन्नपूर्णको सूर्योदय।" },
-      { name: "Annapurna Base Camp", tag: "Trekking", desc: "हिमालले घेरिएको विश्वप्रसिद्ध बेस क्याम्प।" },
-      { name: "Mardi Himal", tag: "Trekking", desc: "माछापुच्छ्रेको नजिकबाट देखिने लोकप्रिय ट्रेक।" },
-      { name: "Tilicho Lake", tag: "High Lake", desc: "उच्च उचाइमा अवस्थित नीलो हिमताल (मनाङ)।" },
-      { name: "Manang Valley", tag: "Himalaya", desc: "अन्नपूर्ण सर्किटको प्रमुख हिमाली उपत्यका।" },
-      { name: "Upper Mustang (Lo Manthang)", tag: "Himalaya", desc: "हिमालपारीको मरुभूमि र प्राचीन तिब्बती संस्कृति।" },
-      { name: "Muktinath Temple", tag: "Spiritual", desc: "मुस्ताङको प्रसिद्ध हिन्दू तथा बौद्ध तीर्थस्थल।" },
-      { name: "Jomsom & Kagbeni", tag: "Himalaya", desc: "कालीगण्डकी उपत्यका र स्याउका बगैंचा।" },
-      { name: "Kalinchowk", tag: "Snow & Pilgrimage", desc: "दोलखाको केबलकार र हिउँ खेल्ने चर्चित गन्तव्य।" },
-      { name: "Shailung", tag: "Nature", desc: "दोलखा–रामेछापको सय थुम्का र सुन्दर दृश्य।" },
-      { name: "Everest Base Camp", tag: "Trekking", desc: "सगरमाथाको काखमा पुग्ने विश्वप्रसिद्ध पदयात्रा।" },
-      { name: "Namche Bazaar", tag: "Himalaya", desc: "खुम्बु क्षेत्रको प्रमुख शेर्पा बजार।" },
-      { name: "Gokyo Lakes", tag: "High Lake", desc: "सगरमाथा क्षेत्रका चम्किला हिमतालहरू।" },
-      { name: "Langtang Valley", tag: "Trekking", desc: "तामाङ संस्कृति र नजिकको हिमाली पदयात्रा।" },
-      { name: "Gosaikunda", tag: "High Lake", desc: "रसुवाको पवित्र धार्मिक हिमताल।" },
-      { name: "Chitwan National Park", tag: "Wildlife", desc: "एकसिंगे गैंडा, बाघ र जंगल सफारी।" },
-      { name: "Sauraha", tag: "Wildlife", desc: "थारु संस्कृति र चितवन सफारीको प्रवेशद्वार।" },
-      { name: "Lumbini", tag: "Spiritual", desc: "भगवान् गौतम बुद्धको पवित्र जन्मस्थल।" },
-      { name: "Bardiya National Park", tag: "Wildlife", desc: "पाटे बाघ र शान्त जंगल सफारी।" },
-      { name: "Rara Lake", tag: "High Lake", desc: "मुगुको नेपालकै सबैभन्दा ठूलो र सुन्दर ताल।" },
-      { name: "Shey Phoksundo Lake", tag: "High Lake", desc: "डोल्पाको गहिरो नीलो ताल।" },
-      { name: "Ilam (Kanyam)", tag: "Nature", desc: "हरिया चिया बगान र शान्त पहाडी हावापानी।" },
-      { name: "Antu Danda", tag: "Viewpoint", desc: "इलामको सूर्योदय र कञ्चनजङ्घाको दृश्य।" },
-      { name: "Pathibhara Devi", tag: "Spiritual", desc: "ताप्लेजुङको प्रसिद्ध शक्तिपीठ।" },
-      { name: "Koshi Tappu", tag: "Wildlife", desc: "चरा अवलोकन र अर्नाका लागि प्रसिद्ध।" },
-      { name: "Janakpur (Janaki Mandir)", tag: "Spiritual", desc: "मिथिला कला र माता सीताको ऐतिहासिक मन्दिर।" },
-      { name: "Halesi Mahadev", tag: "Spiritual", desc: "खोटाङको पवित्र गुफा तीर्थस्थल।" },
-      { name: "Tansen (Palpa)", tag: "Culture", desc: "श्रीनगर डाँडा र पाल्पाली ढाकाका लागि चर्चित।" },
-      { name: "Rani Mahal", tag: "Heritage", desc: "कालीगण्डकी किनारको 'नेपालको ताजमहल'।" },
-      { name: "Swargadwari", tag: "Spiritual", desc: "प्यूठानको प्रसिद्ध धार्मिक पहाड।" },
-      { name: "Khaptad National Park", tag: "Nature", desc: "सुदूरपश्चिमको हरियो पाटन र आध्यात्मिक स्थल।" },
-      { name: "Badimalika", tag: "Spiritual", desc: "बाजुराको उच्च पाटन र धार्मिक यात्रा।" },
-      { name: "Shuklaphanta National Park", tag: "Wildlife", desc: "बाह्रसिङ्गेको झुण्डका लागि विश्वप्रसिद्ध।" },
-      { name: "Kanchenjunga Base Camp", tag: "Trekking", desc: "पूर्वी नेपालको साहसिक हिमाली पदयात्रा।" },
-      { name: "Manaslu Circuit", tag: "Trekking", desc: "लार्के ला पास र शान्त हिमाली मार्ग।" },
-      { name: "Bhedetar", tag: "Viewpoint", desc: "धरानमाथिको चिसो र रमाइलो हिल स्टेशन।" },
-      { name: "Daman", tag: "Viewpoint", desc: "सगरमाथादेखि धौलागिरिसम्म देखिने दृश्यस्थल।" }
-    ];
+      // 52 Travelling Destinations
+      var destinations = [
+        { name: "Kathmandu Durbar Square", tag: "Heritage", desc: "ऐतिहासिक दरबार, कुमारी घर र मल्लकालीन कला।" },
+        { name: "Swayambhunath", tag: "Heritage", desc: "काठमाडौं उपत्यका देखिने प्रसिद्ध महाचैत्य।" },
+        { name: "Pashupatinath Temple", tag: "Spiritual", desc: "बागमती किनारको विश्वप्रसिद्ध शिव मन्दिर।" },
+        { name: "Boudhanath Stupa", tag: "Spiritual", desc: "नेपालको सबैभन्दा ठूलो बौद्ध स्तूप।" },
+        { name: "Patan Durbar Square", tag: "Heritage", desc: "कृष्ण मन्दिर र काष्ठकलाका लागि प्रसिद्ध।" },
+        { name: "Bhaktapur Durbar Square", tag: "Heritage", desc: "न्यातापोला मन्दिर, जुजु धौ र नेवारी संस्कृति।" },
+        { name: "Nagarkot", tag: "Viewpoint", desc: "सूर्योदय र हिमशृङ्खला हेर्ने नजिकको हिल स्टेशन।" },
+        { name: "Chandragiri Hills", tag: "Viewpoint", desc: "केबलकार र काठमाडौं उपत्यकाको मनोरम दृश्य।" },
+        { name: "Dhulikhel", tag: "Viewpoint", desc: "शान्त पहाडी शहर र हिमाली दृश्य।" },
+        { name: "Namobuddha", tag: "Spiritual", desc: "काभ्रेको पवित्र बौद्ध तीर्थस्थल र गुम्बा।" },
+        { name: "Pokhara (Phewa Lake)", tag: "Lake & City", desc: "माछापुच्छ्रेको छायाँ र डुङ्गा शयर।" },
+        { name: "Sarangkot", tag: "Adventure", desc: "सूर्योदय र प्याराग्लाइडिङको मुख्य केन्द्र।" },
+        { name: "Begnas & Rupa Lake", tag: "Lake", desc: "शान्त वातावरण र प्राकृतिक सौन्दर्य।" },
+        { name: "Bandipur", tag: "Culture", desc: "संरक्षित नेवारी बजार र हिमाली दृश्य।" },
+        { name: "Ghandruk", tag: "Village", desc: "गुरुङ संस्कृति र अन्नपूर्ण हिमालको नजिकको दृश्य।" },
+        { name: "Poon Hill", tag: "Trekking", desc: "छोटो ट्रेकमा धौलागिरि र अन्नपूर्णको सूर्योदय।" },
+        { name: "Annapurna Base Camp", tag: "Trekking", desc: "हिमालले घेरिएको विश्वप्रसिद्ध बेस क्याम्प।" },
+        { name: "Mardi Himal", tag: "Trekking", desc: "माछापुच्छ्रेको नजिकबाट देखिने लोकप्रिय ट्रेक।" },
+        { name: "Tilicho Lake", tag: "High Lake", desc: "उच्च उचाइमा अवस्थित नीलो हिमताल (मनाङ)।" },
+        { name: "Manang Valley", tag: "Himalaya", desc: "अन्नपूर्ण सर्किटको प्रमुख हिमाली उपत्यका।" },
+        { name: "Upper Mustang (Lo Manthang)", tag: "Himalaya", desc: "हिमालपारीको मरुभूमि र प्राचीन तिब्बती संस्कृति।" },
+        { name: "Muktinath Temple", tag: "Spiritual", desc: "मुस्ताङको प्रसिद्ध हिन्दू तथा बौद्ध तीर्थस्थल।" },
+        { name: "Jomsom & Kagbeni", tag: "Himalaya", desc: "कालीगण्डकी उपत्यका र स्याउका बगैंचा।" },
+        { name: "Kalinchowk", tag: "Snow & Pilgrimage", desc: "दोलखाको केबलकार र हिउँ खेल्ने चर्चित गन्तव्य।" },
+        { name: "Shailung", tag: "Nature", desc: "दोलखा–रामेछापको सय थुम्का र सुन्दर दृश्य।" },
+        { name: "Everest Base Camp", tag: "Trekking", desc: "सगरमाथाको काखमा पुग्ने विश्वप्रसिद्ध पदयात्रा।" },
+        { name: "Namche Bazaar", tag: "Himalaya", desc: "खुम्बु क्षेत्रको प्रमुख शेर्पा बजार।" },
+        { name: "Gokyo Lakes", tag: "High Lake", desc: "सगरमाथा क्षेत्रका चम्किला हिमतालहरू।" },
+        { name: "Langtang Valley", tag: "Trekking", desc: "तामाङ संस्कृति र नजिकको हिमाली पदयात्रा।" },
+        { name: "Gosaikunda", tag: "High Lake", desc: "रसुवाको पवित्र धार्मिक हिमताल।" },
+        { name: "Chitwan National Park", tag: "Wildlife", desc: "एकसिंगे गैंडा, बाघ र जंगल सफारी।" },
+        { name: "Sauraha", tag: "Wildlife", desc: "थारु संस्कृति र चितवन सफारीको प्रवेशद्वार।" },
+        { name: "Lumbini", tag: "Spiritual", desc: "भगवान् गौतम बुद्धको पवित्र जन्मस्थल।" },
+        { name: "Bardiya National Park", tag: "Wildlife", desc: "पाटे बाघ र शान्त जंगल सफारी।" },
+        { name: "Rara Lake", tag: "High Lake", desc: "मुगुको नेपालकै सबैभन्दा ठूलो र सुन्दर ताल।" },
+        { name: "Shey Phoksundo Lake", tag: "High Lake", desc: "डोल्पाको गहिरो नीलो ताल।" },
+        { name: "Ilam (Kanyam)", tag: "Nature", desc: "हरिया चिया बगान र शान्त पहाडी हावापानी।" },
+        { name: "Antu Danda", tag: "Viewpoint", desc: "इलामको सूर्योदय र कञ्चनजङ्घाको दृश्य।" },
+        { name: "Pathibhara Devi", tag: "Spiritual", desc: "ताप्लेजुङको प्रसिद्ध शक्तिपीठ।" },
+        { name: "Koshi Tappu", tag: "Wildlife", desc: "चरा अवलोकन र अर्नाका लागि प्रसिद्ध।" },
+        { name: "Janakpur (Janaki Mandir)", tag: "Spiritual", desc: "मिथिला कला र माता सीताको ऐतिहासिक मन्दिर।" },
+        { name: "Halesi Mahadev", tag: "Spiritual", desc: "खोटाङको पवित्र गुफा तीर्थस्थल।" },
+        { name: "Tansen (Palpa)", tag: "Culture", desc: "श्रीनगर डाँडा र पाल्पाली ढाकाका लागि चर्चित।" },
+        { name: "Rani Mahal", tag: "Heritage", desc: "कालीगण्डकी किनारको 'नेपालको ताजमहल'।" },
+        { name: "Swargadwari", tag: "Spiritual", desc: "प्यूठानको प्रसिद्ध धार्मिक पहाड।" },
+        { name: "Khaptad National Park", tag: "Nature", desc: "सुदूरपश्चिमको हरियो पाटन र आध्यात्मिक स्थल।" },
+        { name: "Badimalika", tag: "Spiritual", desc: "बाजुराको उच्च पाटन र धार्मिक यात्रा।" },
+        { name: "Shuklaphanta National Park", tag: "Wildlife", desc: "बाह्रसिङ्गेको झुण्डका लागि विश्वप्रसिद्ध।" },
+        { name: "Kanchenjunga Base Camp", tag: "Trekking", desc: "पूर्वी नेपालको साहसिक हिमाली पदयात्रा।" },
+        { name: "Manaslu Circuit", tag: "Trekking", desc: "लार्के ला पास र शान्त हिमाली मार्ग।" },
+        { name: "Bhedetar", tag: "Viewpoint", desc: "धरानमाथिको चिसो र रमाइलो हिल स्टेशन।" },
+        { name: "Daman", tag: "Viewpoint", desc: "सगरमाथादेखि धौलागिरिसम्म देखिने दृश्यस्थल।" }
+      ];
 
-    function renderDestinations(filterText) {
-      if (!destGrid) return;
-      var q = (filterText || "").toLowerCase().trim();
-      var html = "";
-      var count = 0;
-      for (var i = 0; i < destinations.length; i++) {
-        var d = destinations[i];
-        var hay = (d.name + " " + d.tag + " " + d.desc).toLowerCase();
-        if (!q || hay.indexOf(q) !== -1) {
-          count++;
-          html += '<div class="hd-dest-card">' +
-                    '<div class="hd-dest-title">' + count + '. ' + d.name + '</div>' +
-                    '<span class="hd-dest-tag">' + d.tag + '</span>' +
-                    '<div class="hd-dest-desc">' + d.desc + '</div>' +
-                  '</div>';
+      function renderDestinations(filterText) {
+        if (!destGrid) return;
+        var q = (filterText || "").toLowerCase().trim();
+        var html = "";
+        var count = 0;
+        for (var i = 0; i < destinations.length; i++) {
+          var d = destinations[i];
+          var hay = (d.name + " " + d.tag + " " + d.desc).toLowerCase();
+          if (!q || hay.indexOf(q) !== -1) {
+            count++;
+            html += '<div class="hd-dest-card">' +
+                      '<div class="hd-dest-title">' + count + '. ' + d.name + '</div>' +
+                      '<span class="hd-dest-tag">' + d.tag + '</span>' +
+                      '<div class="hd-dest-desc">' + d.desc + '</div>' +
+                    '</div>';
+          }
         }
+        if (count === 0) {
+          html = '<div style="grid-column:1/-1; color:#64748b; font-size:14px;">कुनै गन्तव्य भेटिएन। अर्को नाम टाइप गरेर खोज्नुहोस्।</div>';
+        }
+        destGrid.innerHTML = html;
       }
-      if (count === 0) {
-        html = '<div style="grid-column:1/-1; color:#64748b; font-size:14px;">कुनै गन्तव्य भेटिएन। अर्को नाम टाइप गरेर खोज्नुहोस्।</div>';
-      }
-      destGrid.innerHTML = html;
-    }
 
-    renderDestinations("");
-    if (searchInput) {
-      searchInput.addEventListener("input", function () {
-        renderDestinations(searchInput.value);
+      renderDestinations("");
+      if (searchInput) {
+        searchInput.addEventListener("input", function () {
+          renderDestinations(searchInput.value);
+        });
+      }
+
+      // 75 Districts List
+      var districts75 = [
+        "Taplejung", "Panchthar", "Ilam", "Jhapa", "Morang", "Sunsari", "Dhankuta", "Terhathum", "Sankhuwasabha", "Bhojpur",
+        "Solukhumbu", "Okhaldhunga", "Khotang", "Udayapur", "Saptari", "Siraha", "Dhanusha", "Mahottari", "Sarlahi", "Sindhuli",
+        "Ramechhap", "Dolakha", "Sindhupalchok", "Kavrepalanchok", "Lalitpur", "Bhaktapur", "Kathmandu", "Nuwakot", "Rasuwa", "Dhading",
+        "Makwanpur", "Rautahat", "Bara", "Parsa", "Chitwan", "Gorkha", "Lamjung", "Tanahun", "Syangja", "Kaski",
+        "Manang", "Mustang", "Myagdi", "Parbat", "Baglung", "Gulmi", "Palpa", "Nawalparasi", "Rupandehi", "Kapilvastu",
+        "Arghakhanchi", "Pyuthan", "Rolpa", "Rukum", "Salyan", "Dang", "Banke", "Bardiya", "Surkhet", "Dailekh",
+        "Jajarkot", "Dolpa", "Jumla", "Kalikot", "Mugu", "Humla", "Bajura", "Bajhang", "Achham", "Doti",
+        "Kailali", "Kanchanpur", "Dadeldhura", "Baitadi", "Darchula"
+      ];
+
+      if (districtGrid && districtGrid.children.length === 0) {
+        var dHtml = "";
+        for (var i = 0; i < districts75.length; i++) {
+          dHtml += '<div class="hd-district-item"><span>' + (i + 1) + '.</span>' + districts75[i] + '</div>';
+        }
+        districtGrid.innerHTML = dHtml;
+      }
+
+      function updatePage() {
+        for (var i = 0; i < pages.length; i++) {
+          pages[i].classList.remove("hd-active");
+        }
+        // Re-trigger 3D flip animation cleanly
+        void pages[currentPage].offsetWidth;
+        pages[currentPage].classList.add("hd-active");
+
+        if (pageInfo) pageInfo.textContent = "Page " + (currentPage + 1) + " of " + pages.length;
+        if (prevBtn) prevBtn.disabled = currentPage === 0;
+        if (nextBtn) nextBtn.disabled = currentPage === pages.length - 1;
+      }
+
+      function openModal() {
+        modal.classList.add("hd-open");
+        updatePage();
+      }
+
+      function closeModal() {
+        modal.classList.remove("hd-open");
+      }
+
+      openBtn.addEventListener("click", openModal);
+      if (closeBtn) closeBtn.addEventListener("click", closeModal);
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          if (currentPage > 0) {
+            currentPage--;
+            updatePage();
+          }
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          if (currentPage < pages.length - 1) {
+            currentPage++;
+            updatePage();
+          }
+        });
+      }
+
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
       });
-    }
 
-    // 75 Districts List
-    var districts75 = [
-      "Taplejung", "Panchthar", "Ilam", "Jhapa", "Morang", "Sunsari", "Dhankuta", "Terhathum", "Sankhuwasabha", "Bhojpur",
-      "Solukhumbu", "Okhaldhunga", "Khotang", "Udayapur", "Saptari", "Siraha", "Dhanusha", "Mahottari", "Sarlahi", "Sindhuli",
-      "Ramechhap", "Dolakha", "Sindhupalchok", "Kavrepalanchok", "Lalitpur", "Bhaktapur", "Kathmandu", "Nuwakot", "Rasuwa", "Dhading",
-      "Makwanpur", "Rautahat", "Bara", "Parsa", "Chitwan", "Gorkha", "Lamjung", "Tanahun", "Syangja", "Kaski",
-      "Manang", "Mustang", "Myagdi", "Parbat", "Baglung", "Gulmi", "Palpa", "Nawalparasi", "Rupandehi", "Kapilvastu",
-      "Arghakhanchi", "Pyuthan", "Rolpa", "Rukum", "Salyan", "Dang", "Banke", "Bardiya", "Surkhet", "Dailekh",
-      "Jajarkot", "Dolpa", "Jumla", "Kalikot", "Mugu", "Humla", "Bajura", "Bajhang", "Achham", "Doti",
-      "Kailali", "Kanchanpur", "Dadeldhura", "Baitadi", "Darchula"
-    ];
-
-    if (districtGrid && districtGrid.children.length === 0) {
-      var dHtml = "";
-      for (var i = 0; i < districts75.length; i++) {
-        dHtml += '<div class="hd-district-item"><span>' + (i + 1) + '.</span>' + districts75[i] + '</div>';
-      }
-      districtGrid.innerHTML = dHtml;
-    }
-
-    function updatePage() {
-      for (var i = 0; i < pages.length; i++) {
-        pages[i].classList.remove("hd-active");
-      }
-      // Re-trigger 3D flip animation cleanly
-      void pages[currentPage].offsetWidth;
-      pages[currentPage].classList.add("hd-active");
-
-      if (pageInfo) pageInfo.textContent = "Page " + (currentPage + 1) + " of " + pages.length;
-      if (prevBtn) prevBtn.disabled = currentPage === 0;
-      if (nextBtn) nextBtn.disabled = currentPage === pages.length - 1;
-    }
-
-    function openModal() {
-      modal.classList.add("hd-open");
-      updatePage();
-    }
-
-    function closeModal() {
-      modal.classList.remove("hd-open");
-    }
-
-    openBtn.addEventListener("click", openModal);
-    if (closeBtn) closeBtn.addEventListener("click", closeModal);
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function () {
-        if (currentPage > 0) {
+      document.addEventListener("keydown", function (e) {
+        if (!modal.classList.contains("hd-open")) return;
+        if (e.key === "Escape") closeModal();
+        if (e.key === "ArrowRight" && currentPage < pages.length - 1) {
+          currentPage++;
+          updatePage();
+        }
+        if (e.key === "ArrowLeft" && currentPage > 0) {
           currentPage--;
           updatePage();
         }
       });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
-        if (currentPage < pages.length - 1) {
-          currentPage++;
-          updatePage();
-        }
-      });
-    }
-
-    modal.addEventListener("click", function (e) {
-      if (e.target === modal) closeModal();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (!modal.classList.contains("hd-open")) return;
-      if (e.key === "Escape") closeModal();
-      if (e.key === "ArrowRight" && currentPage < pages.length - 1) {
-        currentPage++;
-        updatePage();
-      }
-      if (e.key === "ArrowLeft" && currentPage > 0) {
-        currentPage--;
-        updatePage();
-      }
-    });
-  })();
-</script>
+    })();
+  </script>
+  <!-- ===== HIMALAYAN DIARY: 3D TRAVELLING BOOKS END ===== -->
 </body>
 </html>
