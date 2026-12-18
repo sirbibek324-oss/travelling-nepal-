@@ -2004,76 +2004,491 @@
           <div class="leaf-page-num">— Page ${pageNum} —</div>
         `;
         return;
+<!-- ==================== FULLSCREEN REAL 3D NEPAL BOOK (500 PAGES + 75 DISTRICTS + 3-4 PHOTOS) ==================== -->
+<style>
+  .tbook-dock {
+    position: fixed; left: 20px; bottom: 20px; z-index: 900;
+    display: none; flex-direction: column; align-items: center; gap: 6px;
+    cursor: pointer; user-select: none; transition: transform 0.25s ease;
+  }
+  .tbook-dock.tbook-visible { display: flex; }
+  .tbook-dock:hover { transform: translateY(-6px) scale(1.04); }
+  .tbook-mini {
+    width: 78px; height: 102px; border-radius: 4px 10px 10px 4px;
+    position: relative; overflow: hidden; border: 2px solid #f59e0b;
+    border-left: 7px solid #7f1d1d;
+    box-shadow: 0 12px 26px rgba(15,23,42,0.45), inset 0 0 12px rgba(0,0,0,0.35);
+    background: #0f172a;
+  }
+  .tbook-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tbook-flag-badge {
+    position: absolute; top: 5px; right: 5px; background: rgba(127,29,29,0.9);
+    color: #fef08a; border: 1px solid #f59e0b; border-radius: 4px;
+    padding: 1px 4px; font-size: 8px; font-weight: 800;
+  }
+  .tbook-mini-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(15,23,42,0.85), transparent 58%);
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 5px; color: #fef08a; font-size: 8.5px; font-weight: 800; text-align: center;
+  }
+  .tbook-label {
+    background: rgba(28,25,23,0.92); color: #fde68a; border: 1px solid #f59e0b;
+    border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700;
+  }
+
+  #tbook-peak-reveal {
+    position: fixed; inset: 0; z-index: 10000; pointer-events: none;
+    opacity: 0; visibility: hidden;
+    background: linear-gradient(180deg, #0b1d3a 0%, #1d4ed8 48%, #e0f2fe 100%);
+    transition: opacity 0.45s ease, visibility 0.45s ease; overflow: hidden;
+  }
+  #tbook-peak-reveal.active { opacity: 1; visibility: visible; }
+  .peak-layer {
+    position: absolute; left: -5%; right: -5%; bottom: 0;
+    transition: transform 1.05s cubic-bezier(0.22,1,0.36,1);
+  }
+  .peak-back {
+    height: 58vh; background: #cbd5e1;
+    clip-path: polygon(0% 100%, 12% 45%, 24% 72%, 38% 24%, 52% 62%, 67% 18%, 82% 58%, 94% 34%, 100% 100%);
+  }
+  .peak-front {
+    height: 44vh; background: #0f172a;
+    clip-path: polygon(0% 100%, 8% 60%, 22% 38%, 35% 74%, 50% 30%, 66% 68%, 80% 36%, 93% 65%, 100% 100%);
+  }
+  #tbook-peak-reveal.open-peaks .peak-back { transform: translateY(105%); }
+  #tbook-peak-reveal.open-peaks .peak-front { transform: translateY(125%); }
+  .peak-title {
+    position: relative; z-index: 3; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,0.65); text-align: center; padding: 16px;
+  }
+
+  #tbook-fullscreen {
+    position: fixed; inset: 0; z-index: 9998; display: none;
+    flex-direction: column; background: #14110f; color: #fef3c7;
+  }
+  #tbook-fullscreen.open { display: flex; }
+
+  .book-topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px; background: #261614; border-bottom: 1px solid #b45309; flex-wrap: wrap;
+  }
+  .book-topbar-title { font-family: 'Cinzel', serif; font-weight: 700; color: #fde68a; font-size: 0.98rem; }
+  .book-topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .book-btn {
+    background: #7f1d1d; color: #fef08a; border: 1px solid #f59e0b;
+    border-radius: 7px; padding: 6px 12px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+  }
+  .book-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .book-stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 12px; perspective: 2400px; overflow: hidden;
+  }
+  .hardcover-desk {
+    width: 100%; height: 100%; max-width: 1420px;
+    background: #4a1414; border: 2px solid #d97706; border-radius: 12px;
+    padding: 10px; box-shadow: 0 24px 70px rgba(0,0,0,0.75);
+    display: grid; grid-template-columns: 1fr 1fr; position: relative;
+  }
+  .hardcover-desk::after {
+    content: ""; position: absolute; top: 10px; bottom: 10px; left: 50%; width: 32px;
+    transform: translateX(-50%); pointer-events: none; z-index: 6;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.28) 50%, transparent);
+  }
+  .page-panel {
+    background: #fbf5e6; color: #1f1b18; padding: 22px 26px;
+    overflow-y: auto; position: relative; cursor: pointer;
+    background-image: linear-gradient(to bottom, transparent 96%, rgba(120,53,15,0.06) 100%);
+    background-size: 100% 26px;
+  }
+  .page-left { border-radius: 6px 0 0 6px; border-right: 1px solid rgba(120,53,15,0.15); }
+  .page-right { border-radius: 0 6px 6px 0; }
+
+  .page-flip-next { animation: pageTurnRight 0.45s ease; transform-origin: left center; }
+  .page-flip-prev { animation: pageTurnLeft 0.45s ease; transform-origin: right center; }
+  @keyframes pageTurnRight {
+    0% { transform: rotateY(0deg); } 50% { transform: rotateY(-24deg); opacity: 0.72; } 100% { transform: rotateY(0deg); }
+  }
+  @keyframes pageTurnLeft {
+    0% { transform: rotateY(0deg); } 50% { transform: rotateY(24deg); opacity: 0.72; } 100% { transform: rotateY(0deg); }
+  }
+
+  .toc-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 6px; margin-top: 10px;
+  }
+  .toc-item {
+    text-align: left; background: #fff; border: 1px solid #e7d8be; border-radius: 6px;
+    padding: 6px 8px; font-size: 0.78rem; color: #292524; cursor: pointer;
+    display: flex; justify-content: space-between; gap: 6px;
+  }
+  .toc-item:hover { background: #fef3c7; border-color: #d97706; }
+
+  .photo-grid-4 {
+    display: grid; grid-template-columns: repeat(2, minmax(140px, 1fr));
+    gap: 10px; margin-top: 12px;
+  }
+  .photo-box {
+    background: #fff; padding: 6px; border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14); display: flex; flex-direction: column; gap: 4px;
+  }
+  .photo-box img {
+    width: 100%; height: 185px; object-fit: cover;
+    background: #f5f5f4; border-radius: 4px;
+  }
+  .photo-box.portrait img { height: 230px; object-fit: contain; }
+  .photo-box span { font-size: 0.7rem; color: #57534e; text-align: center; }
+
+  .page-footer-num {
+    margin-top: 16px; padding-top: 8px; border-top: 1px solid rgba(120,53,15,0.15);
+    text-align: center; font-size: 0.8rem; color: #78716c; font-family: 'Cinzel', serif;
+  }
+
+  .book-bottombar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px; background: #261614; border-top: 1px solid #b45309; flex-wrap: wrap;
+  }
+  .book-bottombar input {
+    width: 72px; padding: 5px 8px; border-radius: 6px; border: 1px solid #d97706;
+    text-align: center; font-weight: 700;
+  }
+
+  @media (max-width: 820px) {
+    .hardcover-desk { grid-template-columns: 1fr; overflow-y: auto; }
+    .hardcover-desk::after { display: none; }
+    .page-panel { min-height: 55vh; border-radius: 6px; }
+    .photo-grid-4 { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="tbook-dock" id="tbookOpenBtn" title="Open Nepal Real Book">
+  <div class="tbook-mini">
+    <span class="tbook-flag-badge">🇳🇵 PEAK</span>
+    <img id="tbookCoverImg" src="Screenshot 2026-12-17 231659.png" alt="Travelling Books Cover" />
+    <div class="tbook-mini-overlay">HIMALAYAN<br/>DIARY</div>
+  </div>
+  <span class="tbook-label">Travelling Books</span>
+</div>
+
+<div id="tbook-peak-reveal" aria-hidden="true">
+  <div class="peak-layer peak-back"></div>
+  <div class="peak-layer peak-front"></div>
+  <div class="peak-title">
+    <h2 style="font-family:'Cinzel',serif; font-size:clamp(1.6rem,4vw,2.8rem);">Nepal Atlas & Travel Book</h2>
+    <p style="font-weight:700; letter-spacing:0.08em;">500 Pages • 75 Districts • Maps</p>
+  </div>
+</div>
+
+<div id="tbook-fullscreen" role="dialog" aria-modal="true" aria-label="Nepal Travelling Book">
+  <div class="book-topbar">
+    <div class="book-topbar-title">📖 Himalayan Diary — 75 Districts of Nepal (500 Pages)</div>
+    <div class="book-topbar-actions">
+      <button type="button" class="book-btn" id="bookTocBtn">Index (1–75)</button>
+      <button type="button" class="book-btn" id="bookMapsBtn">Nepal Maps</button>
+      <button type="button" class="book-btn" id="bookSoundToggle">Sound: ON</button>
+      <button type="button" class="book-btn" id="bookCloseBtn">Close ✕</button>
+    </div>
+  </div>
+
+  <div class="book-stage">
+    <div class="hardcover-desk" id="bookDesk">
+      <div class="page-panel page-left" id="leftLeaf" title="Click for Previous Page"></div>
+      <div class="page-panel page-right" id="rightLeaf" title="Click for Next Page"></div>
+    </div>
+  </div>
+
+  <div class="book-bottombar">
+    <button type="button" class="book-btn" id="prevPageBtn">← Prev (Left)</button>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <span id="pageCounterText" style="font-weight:700; font-size:0.86rem;">Pages 1–2 of 500</span>
+      <input type="number" id="jumpInput" min="1" max="500" value="1" />
+      <button type="button" class="book-btn" id="jumpGoBtn">Go</button>
+    </div>
+    <button type="button" class="book-btn" id="nextPageBtn">Next (Right) →</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const MAX_PAGES = 500;
+    const COVER_PHOTO = "Screenshot 2026-12-17 231659.png";
+
+    const PHOTO_POOL = [
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1558799401-1dc7bc981f14?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1582650625119-3a31f8fa2699?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1575367439058-6096a9cf5f42?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1590050782157-666b50292746?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1519904981063-b0cf448d479e?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80"
+    ];
+
+    const DISTRICTS_75 = [
+      ["Taplejung","Pathibhara Devi Temple"],["Panchthar","Silauti & Falelung"],["Ilam","Kanyam & Shree Antu"],
+      ["Jhapa","Damak & Kechana Kawal"],["Morang","Biratnagar & Rani Pokhari"],["Sunsari","Koshi Tappu Wildlife Reserve"],
+      ["Dhankuta","Bhedetar & Namaste Jharana"],["Terhathum","Hyatrung Waterfall"],["Sankhuwasabha","Makalu Barun Valley"],
+      ["Bhojpur","Tyamke & Hatuwagadhi"],["Solukhumbu","Everest Base Camp & Namche"],["Okhaldhunga","Rumjatar"],
+      ["Khotang","Halesi Mahadev"],["Udayapur","Udayapur Gadhi"],["Saptari","Chhinnamasta Bhagwati"],
+      ["Siraha","Salhesh Fulbari"],["Dhanusha","Janaki Mandir"],["Mahottari","Jaleshwar Nath"],
+      ["Sarlahi","Bharat Tal"],["Sindhuli","Sindhuli Gadhi"],["Ramechhap","Jiri Gateway"],
+      ["Dolakha","Kalinchowk & Rolwaling"],["Sindhupalchok","Helambu & Bhote Koshi"],["Kavrepalanchok","Dhulikhel & Namobuddha"],
+      ["Lalitpur","Patan Durbar Square & Godawari"],["Bhaktapur","Bhaktapur Durbar Square & Nagarkot"],["Kathmandu","Swayambhunath & Boudhanath"],
+      ["Nuwakot","Nuwakot Durbar & Kakani"],["Rasuwa","Langtang Valley & Gosainkunda"],["Dhading","Ruby Valley"],
+      ["Makwanpur","Hetauda & Indrasarowar"],["Rautahat","Nunthar"],["Bara","Gadhimai"],
+      ["Parsa","Parsa National Park"],["Chitwan","Sauraha & Chitwan National Park"],["Gorkha","Manakamana & Gorkha Durbar"],
+      ["Lamjung","Syange & Ghale Gaun"],["Tanahun","Bandipur"],["Syangja","Sirubari"],
+      ["Kaski","Phewa Lake & Sarangkot"],["Manang","Tilicho Lake & Thorong La"],["Mustang","Upper Mustang & Muktinath"],
+      ["Myagdi","Poon Hill & Tatopani"],["Parbat","Kushma & Mohare Danda"],["Baglung","Panchakot & Kalika Bhagwati"],
+      ["Gulmi","Resunga"],["Palpa","Rani Mahal & Tansen"],["Nawalparasi","Triveni Dham"],
+      ["Rupandehi","Lumbini Sacred Garden"],["Kapilvastu","Tilaurakot"],["Arghakhanchi","Supa Deurali"],
+      ["Pyuthan","Swargadwari"],["Rolpa","Jaljala"],["Rukum","Syarpu Lake"],
+      ["Salyan","Kupinde Lake"],["Dang","Chamingiya Waterfall"],["Banke","Banke National Park"],
+      ["Bardiya","Bardiya National Park"],["Surkhet","Bulbul Lake & Kakrebihar"],["Dailekh","Panchadewal"],
+      ["Jajarkot","Jajarkot Durbar"],["Dolpa","Phoksundo Lake"],["Jumla","Sinja Valley"],
+      ["Kalikot","Pachal Jharana"],["Mugu","Rara Lake"],["Humla","Hilsa & Simikot"],
+      ["Bajura","Badimalika"],["Bajhang","Surma Sarobar"],["Achham","Ramaroshan"],
+      ["Doti","Khaptad National Park"],["Kailali","Ghaghaghoda & Tikapur"],["Kanchanpur","Shuklaphanta National Park"],
+      ["Dadeldhura","Amargadhi Fort"],["Baitadi","Tripurasundari"],["Darchula","Api Himal"]
+    ];
+
+    let soundEnabled = true;
+    let audioCtx = null;
+    function playFlipSound() {
+      if (!soundEnabled) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const len = Math.floor(audioCtx.sampleRate * 0.14);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35)) * 0.25;
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1600;
+        src.connect(filter).connect(audioCtx.destination);
+        src.start();
+      } catch (_) {}
+    }
+
+    const MAP_START_PAGE = 4 + DISTRICTS_75.length; // 79
+    const pages = new Array(MAX_PAGES + 1).fill(null);
+
+    pages[1] = {
+      type: "cover-title",
+      kicker: "Travelling Nepal Edition",
+      title: "Himalayan Diary: 75 Districts",
+      subtitle: "Click any district in the Index, or click Left/Right pages to flip."
+    };
+
+    const tocHtml = DISTRICTS_75.map(([d, place], idx) => {
+      const p = 4 + idx;
+      return `<button type="button" class="toc-item" data-goto="${p}"><span>${idx + 1}. ${d} — ${place}</span><b>p.${p}</b></button>`;
+    }).join("");
+
+    pages[2] = { type: "toc", title: "Index — 75 Districts & Places", tocHtml };
+    pages[3] = {
+      type: "maps-preview",
+      title: "Quick Map Jump",
+      note: `Nepal Maps are at Pages ${MAP_START_PAGE}–${MAP_START_PAGE + 1}. Pages ${MAP_START_PAGE + 2}–${MAX_PAGES} are ready for extra stories.`,
+      gotoMapPage: MAP_START_PAGE
+    };
+
+    DISTRICTS_75.forEach(([district, spot], idx) => {
+      const pageNum = 4 + idx;
+      const photos = [0, 1, 2, 3].map((k) => PHOTO_POOL[(idx * 3 + k) % PHOTO_POOL.length]);
+      pages[pageNum] = {
+        type: "district",
+        district,
+        spot,
+        photos,
+        story: `${district} जिल्लामा रहेको ${spot} यात्रा, संस्कृति र प्रकृतिको अद्भुत संगम हो। यहाँको हावापानी, स्थानीय आतिथ्य र दृश्यहरूले हरेक यात्रीलाई छुट्टै कथा दिन्छ।`
+      };
+    });
+
+    pages[MAP_START_PAGE] = {
+      type: "map-embed",
+      title: "Nepal Interactive Map",
+      embedUrl: "https://www.openstreetmap.org/export/embed.html?bbox=80.05%2C26.34%2C88.20%2C30.45&layer=mapnik"
+    };
+    pages[MAP_START_PAGE + 1] = {
+      type: "map-embed",
+      title: "Nepal Terrain & Trekking Corridors",
+      embedUrl: "https://maps.google.com/maps?q=Nepal&t=p&z=7&ie=UTF8&iwloc=&output=embed"
+    };
+
+    const dockEl = document.getElementById("tbookOpenBtn");
+    const coverImg = document.getElementById("tbookCoverImg");
+    const peakEl = document.getElementById("tbook-peak-reveal");
+    const modalEl = document.getElementById("tbook-fullscreen");
+    const deskEl = document.getElementById("bookDesk");
+    const leftLeaf = document.getElementById("leftLeaf");
+    const rightLeaf = document.getElementById("rightLeaf");
+    const prevBtn = document.getElementById("prevPageBtn");
+    const nextBtn = document.getElementById("nextPageBtn");
+    const counterEl = document.getElementById("pageCounterText");
+    const jumpInput = document.getElementById("jumpInput");
+    const jumpGoBtn = document.getElementById("jumpGoBtn");
+    const tocBtn = document.getElementById("bookTocBtn");
+    const mapsBtn = document.getElementById("bookMapsBtn");
+    const soundBtn = document.getElementById("bookSoundToggle");
+    const closeBtn = document.getElementById("bookCloseBtn");
+
+    if (coverImg && COVER_PHOTO) coverImg.src = COVER_PHOTO;
+
+    let leftPage = 1;
+
+    function renderSinglePage(target, pageNum) {
+      const data = pages[pageNum];
+      if (!data) {
+        const extraPhoto = PHOTO_POOL[pageNum % PHOTO_POOL.length];
+        target.innerHTML = `
+          <div style="font-size:0.75rem; color:#991b1b; font-weight:700;">EXTRA JOURNAL PAGES (UP TO 500)</div>
+          <h2 style="font-family:'Cinzel',serif; margin:8px 0;">Page ${pageNum} — Open Story & Archive</h2>
+          <p style="line-height:1.7;">यहाँ तपाईंले पछि थप यात्रा कथा, फोटो वा भिडियो राख्न सक्नुहुन्छ।</p>
+          <div class="photo-box" style="margin-top:12px;"><img src="${extraPhoto}" alt="Travel archive ${pageNum}" loading="lazy" /><span>Archive Preview</span></div>
+          <div class="page-footer-num">— Page ${pageNum} —</div>
+        `;
+        return;
       }
+      if (data.type === "cover-title") {
+        target.innerHTML = `
+          <div style="text-align:center; padding-top:16px;">
+            <div style="font-size:0.8rem; letter-spacing:0.14em; color:#991b1b; font-weight:800;">${data.kicker}</div>
+            <h1 style="font-family:'Cinzel',serif; font-size:clamp(1.6rem,3vw,2.5rem); margin:10px 0;">${data.title}</h1>
+            <p style="color:#57534e; margin-bottom:16px;">${data.subtitle}</p>
+            <div class="photo-box portrait" style="max-width:440px; margin:0 auto;">
+              <img src="${COVER_PHOTO}" alt="Himalayan Diary Cover" />
+              <span>Himalayan Diary Cover</span>
+            </div>
+          </div>
+          <div class="page-footer-num">— Page ${pageNum} —</div>
+        `;
+        return;
+      }
+      if (data.type === "toc") {
+        target.innerHTML = `
+          <h2 style="font-family:'Cinzel',serif; margin-bottom:4px;">${data.title}</h2>
+          <p style="font-size:0.82rem; color:#57534e;">जुन जिल्लामा क्लिक गर्नुहुन्छ, सिधै त्यही पेज खुल्छ।</p>
+          <div class="toc-grid">${data.tocHtml}</div>
+          <div class="page-footer-num">— Page ${pageNum} —</div>
+        `;
+        return;
+      }
+      if (data.type === "map-embed") {
+        target.innerHTML = `
+          <h2 style="font-family:'Cinzel',serif; margin-bottom:8px;">${data.title}</h2>
+          <iframe src="${data.embedUrl}" style="width:100%; height:64vh; border:2px solid #d6cbb9; border-radius:8px;" loading="lazy"></iframe>
+          <div class="page-footer-num">— Page ${pageNum} —</div>
+        `;
+        return;
+      }
+      if (data.type === "maps-preview") {
+        target.innerHTML = `
+          <h2 style="font-family:'Cinzel',serif; margin-bottom:10px;">${data.title}</h2>
+          <p style="line-height:1.7;">${data.note}</p>
+          <button type="button" class="book-btn" data-goto="${data.gotoMapPage}" style="margin-top:12px;">Open Nepal Maps →</button>
+          <div class="page-footer-num">— Page ${pageNum} —</div>
+        `;
+        return;
+      }
+      const galleryHtml = (data.photos || []).map((src, i) => `
+        <div class="photo-box ${i === 3 ? "portrait" : ""}">
+          <img src="${src}" alt="${data.district} photo ${i + 1}" loading="lazy" />
+          <span>${data.spot} — Photo ${i + 1}</span>
+        </div>
+      `).join("");
 
-      const mediaHtml = (entry.media || []).map((m) => {
-        if (m.type === "video") return `<video src="${m.src}" controls playsinline></video>`;
-        if (m.type === "youtube") return `<iframe src="${m.src}" frameborder="0" allowfullscreen></iframe>`;
-        return `<img src="${m.src}" alt="${m.alt || entry.title}" loading="lazy" />`;
-      }).join("");
-
-      container.innerHTML = `
-        <div class="leaf-kicker"><span>${entry.location || "Travel Log"}</span><span>🇳🇵 Himalayan Diary</span></div>
-        <h2 class="leaf-title">${entry.title || "Untitled Page"}</h2>
-        <p class="leaf-story">${entry.story || ""}</p>
-        <div class="leaf-media">${mediaHtml}</div>
-        <div class="leaf-page-num">— Page ${pageNum} —</div>
+      target.innerHTML = `
+        <div style="font-size:0.75rem; color:#991b1b; font-weight:800;">DISTRICT ${pageNum - 3} OF 75</div>
+        <h2 style="font-family:'Cinzel',serif; margin:6px 0;">${data.district} — ${data.spot}</h2>
+        <p style="line-height:1.7; font-size:0.95rem;">${data.story}</p>
+        <div class="photo-grid-4">${galleryHtml}</div>
+        <div class="page-footer-num">— Page ${pageNum} —</div>
       `;
     }
 
-    function renderSpread() {
-      const rightPageNum = Math.min(leftPageNum + 1, MAX_BOOK_PAGES);
-      renderLeaf(leftEl, leftPageNum);
-      renderLeaf(rightEl, rightPageNum);
-      labelEl.textContent = `Pages ${leftPageNum}–${rightPageNum} of ${MAX_BOOK_PAGES}`;
-      jumpInput.value = leftPageNum;
-      prevBtn.disabled = leftPageNum <= 1;
-      nextBtn.disabled = leftPageNum + 2 > MAX_BOOK_PAGES;
+    function renderSpread(dir) {
+      const rightPage = Math.min(leftPage + 1, MAX_PAGES);
+      renderSinglePage(leftLeaf, leftPage);
+      renderSinglePage(rightLeaf, rightPage);
+      counterEl.textContent = `Pages ${leftPage}–${rightPage} of ${MAX_PAGES}`;
+      jumpInput.value = leftPage;
+      prevBtn.disabled = leftPage <= 1;
+      nextBtn.disabled = leftPage + 2 > MAX_PAGES;
+
+      deskEl.classList.remove("page-flip-next", "page-flip-prev");
+      if (dir) {
+        void deskEl.offsetWidth;
+        deskEl.classList.add(dir === "next" ? "page-flip-next" : "page-flip-prev");
+        playFlipSound();
+      }
     }
 
-    function turnSpread(newLeftPage, direction) {
-      spreadEl.classList.remove("flip-next", "flip-prev");
-      void spreadEl.offsetWidth; // trigger reflow
-      spreadEl.classList.add(direction === "next" ? "flip-next" : "flip-prev");
-      setTimeout(() => {
-        leftPageNum = newLeftPage;
-        renderSpread();
-      }, 220);
+    function goToPage(num, dir = "next") {
+      const safe = Math.max(1, Math.min(MAX_PAGES, parseInt(num, 10) || 1));
+      leftPage = safe % 2 === 0 ? safe - 1 : safe;
+      renderSpread(dir);
     }
 
-    // किताबमा क्लिक गर्दा हिमालको बादल फाट्दै खुल्ने एनिमेसन
     dockEl.addEventListener("click", () => {
-      introEl.classList.remove("parting");
-      introEl.classList.add("active");
-      setTimeout(() => introEl.classList.add("parting"), 320);
+      leftPage = 1;
+      peakEl.classList.remove("open-peaks");
+      peakEl.classList.add("active");
+      setTimeout(() => peakEl.classList.add("open-peaks"), 260);
       setTimeout(() => {
         renderSpread();
         modalEl.classList.add("open");
-      }, 650);
-      setTimeout(() => {
-        introEl.classList.remove("active", "parting");
-      }, 1250);
+        playFlipSound();
+      }, 620);
+      setTimeout(() => peakEl.classList.remove("active", "open-peaks"), 1180);
     });
 
     closeBtn.addEventListener("click", () => modalEl.classList.remove("open"));
+    prevBtn.addEventListener("click", () => goToPage(Math.max(1, leftPage - 2), "prev"));
+    nextBtn.addEventListener("click", () => goToPage(leftPage + 2, "next"));
+    leftLeaf.addEventListener("click", (e) => {
+      if (e.target.closest("[data-goto]")) return;
+      if (leftPage > 1) goToPage(leftPage - 2, "prev");
+    });
+    rightLeaf.addEventListener("click", (e) => {
+      if (e.target.closest("[data-goto]")) return;
+      if (leftPage + 2 <= MAX_PAGES) goToPage(leftPage + 2, "next");
+    });
     modalEl.addEventListener("click", (e) => {
-      if (e.target === modalEl) modalEl.classList.remove("open");
+      const gotoEl = e.target.closest("[data-goto]");
+      if (gotoEl) goToPage(gotoEl.getAttribute("data-goto"), "next");
+    });
+    jumpGoBtn.addEventListener("click", () => goToPage(jumpInput.value, "next"));
+    tocBtn.addEventListener("click", () => goToPage(2, "next"));
+    mapsBtn.addEventListener("click", () => goToPage(MAP_START_PAGE, "next"));
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = `Sound: ${soundEnabled ? "ON" : "OFF"}`;
     });
 
-    prevBtn.addEventListener("click", () => {
-      if (leftPageNum > 1) turnSpread(Math.max(1, leftPageNum - 2), "prev");
-    });
-    nextBtn.addEventListener("click", () => {
-      if (leftPageNum + 2 <= MAX_BOOK_PAGES) turnSpread(leftPageNum + 2, "next");
-    });
-
-    jumpBtn.addEventListener("click", () => {
-      let target = parseInt(jumpInput.value, 10) || 1;
-      target = Math.max(1, Math.min(MAX_BOOK_PAGES, target));
-      const newLeft = target % 2 === 0 ? target - 1 : target;
-      const dir = newLeft >= leftPageNum ? "next" : "prev";
-      turnSpread(newLeft, dir);
-    });
+    const splashEl = document.getElementById("intro-splash");
+    if (!splashEl || splashEl.classList.contains("hidden")) {
+      dockEl.classList.add("tbook-visible");
+    } else {
+      const obs = new MutationObserver(() => {
+        if (splashEl.classList.contains("hidden")) {
+          dockEl.classList.add("tbook-visible");
+          obs.disconnect();
+        }
+      });
+      obs.observe(splashEl, { attributes: true, attributeFilter: ["class"] });
+    }
   })();
 </script>
 </body>
