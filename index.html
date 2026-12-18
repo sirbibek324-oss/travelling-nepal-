@@ -2476,19 +2476,7 @@
       soundEnabled = !soundEnabled;
       soundBtn.textContent = `Sound: ${soundEnabled ? "ON" : "OFF"}`;
     });
-
-    const splashEl = document.getElementById("intro-splash");
-    if (!splashEl || splashEl.classList.contains("hidden")) {
-      dockEl.classList.add("tbook-visible");
-    } else {
-      const obs = new MutationObserver(() => {
-        if (splashEl.classList.contains("hidden")) {
-          dockEl.classList.add("tbook-visible");
-          obs.disconnect();
-        }
-      });
-      obs.observe(splashEl, { attributes: true, attributeFilter: ["class"] });
-    }
+dockEl.classList.add("tbook-visible");
   })();
 </script>
 </body>
